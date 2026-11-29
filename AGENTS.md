@@ -44,6 +44,21 @@ Tidak ada lint/typecheck suite. `parity_status.py` = 1 diff known (`disable_biom
 
 > Append saja. Jangan hapus entri lama.
 
+## 2026-11-30 — Sesi: Release workflow otomatis
+
+### Perubahan
+- `.github/workflows/release.yml` (baru) — trigger `push` tag `v*`, `windows-latest`, `cargo build --release --workspace`, lalu `gh release create` dengan `anztweaks.exe` + `anzcore.exe` sebagai asset. `permissions: contents: write`, token dari `secrets.GITHUB_TOKEN`.
+- `README.md` — catatan binary prebuilt tersedia di GitHub Release; tag `v*` memicu build + upload.
+- `AGENTS.md` — entri ini.
+
+### Verifikasi
+- Workflow belum bisa dijalankan lokal (butuh runner GitHub); YAML mengikuti pola CI yang sudah lolos build lokal.
+- Tag `v0.1.0` akan dipush untuk memicu release pertama.
+
+### Known issues
+- `gh release create` gagal kalau tag/release sudah ada; hapus release dulu sebelum re-tag.
+- Tanpa numeric-ID noreply, author commit mungkin tidak terattribution ke akun GitHub.
+
 ## 2026-11-30 — Sesi: Persiapan repo open source (MIT) + GitHub CI
 
 ### Perubahan

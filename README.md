@@ -30,6 +30,8 @@ cargo build --release -p anztweaks
 
 Debug build: `cargo run -p anztweaks`.
 
+Prebuilt Windows binaries are attached to each GitHub Release. Tagging a commit with `v*` (for example `v0.1.0`) triggers a workflow that builds and uploads `anztweaks.exe` and `anzcore.exe`.
+
 ## CLI engine
 
 ```powershell
