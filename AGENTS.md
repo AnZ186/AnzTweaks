@@ -56,8 +56,8 @@ Tidak ada lint/typecheck suite. `parity_status.py` = 1 diff known (`disable_biom
 - Hapus `__pycache__` hasil generate.
 
 ### Verifikasi
-- `cargo check --workspace`, `cargo test -p anzcore`, build release sudah lolos sebelum perubahan metadata; ulang setelah ini.
-- Git init + commit menyusul setelah nama/email author dan URL remote tersedia.
+- `cargo check --workspace`, `cargo test -p anzcore` (2 test lolos), `cargo build --release --workspace` OK setelah perubahan metadata.
+- Git init branch `main`, remote `https://github.com/AnZ186/AnzTweaks.git`, commit `c5643c4` ter-push. Author lokal: `AnZ186 <AnZ186@users.noreply.github.com>`.
 
 ### Known issues
 - `gh` CLI tidak terinstall; push butuh remote + kredensial git yang sudah ada.
