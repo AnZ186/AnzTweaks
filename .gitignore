@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.spec
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Runtime data (backup registry, history, log, config user - JANGAN upload)
+backups/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Local tooling
+.opencode/
+.claude/
+
+# Build output
+target/
+TweakSJML-Setup-*.exe
+
+# Inno Setup output
+installer/

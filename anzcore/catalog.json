@@ -1,0 +1,4060 @@
+[
+ {
+  "id": "disable_telemetry",
+  "cat": "Privacy",
+  "label": "Disable Telemetry",
+  "desc": "Mencegah Windows mengirim data penggunaan ke Microsoft. Mengurangi idle RAM & bandwidth.",
+  "tags": [
+   "privacy",
+   "network",
+   "performance"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection \\ AllowTelemetry",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+    "name": "AllowTelemetry",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_cortana",
+  "cat": "Privacy",
+  "label": "Disable Cortana",
+  "desc": "Nonaktifkan asisten suara Cortana. Hemat resource & privasi.",
+  "tags": [
+   "privacy",
+   "performance"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search \\ AllowCortana",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+    "name": "AllowCortana",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_activity_history",
+  "cat": "Privacy",
+  "label": "Disable Activity History",
+  "desc": "Nonaktifkan Timeline & riwayat aktivitas. Data lokal tidak dikirim ke cloud.",
+  "tags": [
+   "privacy"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System \\ EnableActivityFeed",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+    "name": "EnableActivityFeed",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_tips_suggestions",
+  "cat": "Privacy",
+  "label": "Disable Tips & Suggestions",
+  "desc": "Nonaktifkan notifikasi tips & saran Windows yang mengganggu.",
+  "tags": [
+   "privacy",
+   "ui"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager \\ SubscribedContent-338389Enabled",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SubscribedContent-338389Enabled",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_ads",
+  "cat": "Privacy",
+  "label": "Disable Ads",
+  "desc": "Nonaktifkan iklan di app seperti File Explorer, lock screen, dan Settings.",
+  "tags": [
+   "privacy",
+   "ui"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager \\ SubscribedContent-338388Enabled",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SubscribedContent-338388Enabled",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_advertising_id",
+  "cat": "Privacy",
+  "label": "Disable Advertising ID",
+  "desc": "Nonaktifkan ID iklan unik yang digunakan Microsoft untuk melacak perilaku.",
+  "tags": [
+   "privacy"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo \\ Enabled",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+    "name": "Enabled",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_clipboard_history",
+  "cat": "Privacy",
+  "label": "Disable Clipboard History",
+  "desc": "Cegah Windows menyimpan riwayat clipboard (Win+V). Privasi lebih terjaga.",
+  "tags": [
+   "privacy",
+   "clipboard"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Clipboard \\ EnableClipboardHistory",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Clipboard",
+    "name": "EnableClipboardHistory",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_clipboard_cloud_sync",
+  "cat": "Privacy",
+  "label": "Disable Clipboard Cloud Sync",
+  "desc": "Cegah clipboard sinkron ke perangkat lain via cloud. Data clipboard tetap lokal.",
+  "tags": [
+   "privacy",
+   "clipboard",
+   "sync"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Clipboard \\ CloudClipboardItemSyncEnabled",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Clipboard",
+    "name": "CloudClipboardItemSyncEnabled",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_lockscreen_camera",
+  "cat": "Privacy",
+  "label": "Disable LockScreen Camera",
+  "desc": "Nonaktifkan akses kamera dari layar kunci. Privasi kamera terjaga.",
+  "tags": [
+   "privacy",
+   "camera",
+   "security"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization \\ NoLockScreenCamera",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization",
+    "name": "NoLockScreenCamera",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_app_camera_access",
+  "cat": "Privacy",
+  "label": "Disable App Camera Access",
+  "desc": "Blokir semua akses aplikasi ke kamera. Privasi kamera maksimal.",
+  "tags": [
+   "privacy",
+   "camera",
+   "security"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\webcam \\ Value",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\webcam",
+    "name": "Value",
+    "value": "Deny",
+    "vtype": "sz"
+   }
+  ]
+ },
+ {
+  "id": "disable_search_highlights",
+  "cat": "Privacy",
+  "label": "Disable Search Highlights",
+  "desc": "Nonaktifkan highlight pencarian di taskbar. Kurangi distraksi & resource.",
+  "tags": [
+   "privacy",
+   "ui",
+   "search"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings \\ IsDynamicSearchBoxEnabled",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+    "name": "IsDynamicSearchBoxEnabled",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_local_search_history",
+  "cat": "Privacy",
+  "label": "Disable Local Search History",
+  "desc": "Nonaktifkan penyimpanan riwayat pencarian lokal. Privasi lebih terjaga.",
+  "tags": [
+   "privacy",
+   "search"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings \\ SaveSearchHistory",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+    "name": "SaveSearchHistory",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_recall",
+  "cat": "Privacy",
+  "label": "Disable Recall AI",
+  "desc": "Nonaktifkan Windows Recall (AI screenshot analyzer) di Win11 24H2+. Cegah Windows ambil screenshot aktivitas berkala.",
+  "tags": [
+   "privacy",
+   "ai",
+   "win11"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI \\ DisableAIDataAnalysis",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+    "name": "DisableAIDataAnalysis",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_nvidia_telemetry",
+  "cat": "Privacy",
+  "label": "Disable NVIDIA Telemetry",
+  "desc": "Hentikan telemetry driver NVIDIA (FTS RID tasks). Kurangi proses & upload data background.",
+  "tags": [
+   "privacy",
+   "nvidia",
+   "gpu"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\NVIDIA Corporation\\Global\\FTS \\ EnableRID44231\nHKLM\\SOFTWARE\\NVIDIA Corporation\\Global\\FTS \\ DisableRID64640\nHKLM\\SOFTWARE\\NVIDIA Corporation\\Global\\FTS \\ EnableRID64640",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\NVIDIA Corporation\\Global\\FTS",
+    "name": "EnableRID44231",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\NVIDIA Corporation\\Global\\FTS",
+    "name": "DisableRID64640",
+    "value": 1,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\NVIDIA Corporation\\Global\\FTS",
+    "name": "EnableRID64640",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_feedback",
+  "cat": "Privacy",
+  "label": "Disable Feedback Notifications",
+  "desc": "Hilangkan popup minta feedback/rating Windows.",
+  "tags": [
+   "privacy",
+   "ui"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Siuf\\Rules \\ NumberOfSIUFInPeriod\nHKCU\\Software\\Microsoft\\Siuf\\Rules \\ DoNotShowFeedbackNotifications",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Siuf\\Rules",
+    "name": "NumberOfSIUFInPeriod",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Siuf\\Rules",
+    "name": "DoNotShowFeedbackNotifications",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_input_personalization",
+  "cat": "Privacy",
+  "label": "Disable Input Personalization",
+  "desc": "Hentikan telemetry inking & typing Windows.",
+  "tags": [
+   "privacy",
+   "telemetry"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\InputPersonalization \\ RestrictImplicitInkCollection\nHKCU\\Software\\Microsoft\\InputPersonalization \\ RestrictImplicitTextCollection\nHKCU\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore \\ HarvestContacts",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\InputPersonalization",
+    "name": "RestrictImplicitInkCollection",
+    "value": 1,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\InputPersonalization",
+    "name": "RestrictImplicitTextCollection",
+    "value": 1,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\InputPersonalization\\TrainedDataStore",
+    "name": "HarvestContacts",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "deny_microphone",
+  "cat": "Privacy",
+  "label": "Deny Microphone Access",
+  "desc": "Blokir semua akses app ke mikrofon. Voice chat di app store tidak akan bisa pakai mic.",
+  "tags": [
+   "privacy",
+   "mic",
+   "security"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\microphone \\ Value",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\microphone",
+    "name": "Value",
+    "value": "Deny",
+    "vtype": "sz"
+   }
+  ]
+ },
+ {
+  "id": "deny_location",
+  "cat": "Privacy",
+  "label": "Deny Location Access",
+  "desc": "Blokir semua akses app ke lokasi. Maps/weather tidak akan bisa deteksi posisi.",
+  "tags": [
+   "privacy",
+   "location",
+   "security"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location \\ Value",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+    "name": "Value",
+    "value": "Deny",
+    "vtype": "sz"
+   }
+  ]
+ },
+ {
+  "id": "disable_shared_experiences",
+  "cat": "Privacy",
+  "label": "Disable Shared Experiences",
+  "desc": "Matikan cross-device sync & Nearby Sharing.",
+  "tags": [
+   "privacy",
+   "network"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System \\ EnableCdp",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+    "name": "EnableCdp",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_tailored_experiences",
+  "cat": "Privacy",
+  "label": "Disable Tailored Experiences",
+  "desc": "Matikan personalisasi tips/iklan berbasis diagnostic data.",
+  "tags": [
+   "privacy",
+   "ads"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy \\ TailoredExperiencesWithDiagnosticDataEnabled",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+    "name": "TailoredExperiencesWithDiagnosticDataEnabled",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_app_launch_tracking",
+  "cat": "Privacy",
+  "label": "Disable App Launch Tracking",
+  "desc": "Start Menu berhenti track app yang kamu buka.",
+  "tags": [
+   "privacy",
+   "start"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \\ Start_TrackProgs",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "Start_TrackProgs",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_content_suggestions",
+  "cat": "Privacy",
+  "label": "Disable Content Suggestions",
+  "desc": "Matikan SEMUA saran konten & app terpromosi dari ContentDeliveryManager.",
+  "tags": [
+   "privacy",
+   "ads",
+   "bloatware"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager \\ SubscribedContent-338377/338382/338383/338393/338396/338398/338399Enabled",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SubscribedContent-338377Enabled",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SubscribedContent-338382Enabled",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SubscribedContent-338383Enabled",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SubscribedContent-338393Enabled",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SubscribedContent-338396Enabled",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SubscribedContent-338398Enabled",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SubscribedContent-338399Enabled",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_smartscreen",
+  "cat": "Privacy",
+  "label": "Disable SmartScreen",
+  "desc": "Matikan filter phishing/download SmartScreen. DO AT YOUR OWN RISK — proteksi browser & app hilang.",
+  "tags": [
+   "security",
+   "browser"
+  ],
+  "risk": "hard",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System \\ EnableSmartScreen",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+    "name": "EnableSmartScreen",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_lockscreen",
+  "cat": "Privacy",
+  "label": "Disable Lock Screen",
+  "desc": "Lewati lock screen — langsung ke prompt password saat login. Boot lebih cepat.",
+  "tags": [
+   "ui",
+   "boot",
+   "login"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization \\ NoLockScreen",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization",
+    "name": "NoLockScreen",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_edge_background",
+  "cat": "Bloatware",
+  "label": "Disable Edge Background",
+  "desc": "Matikan Edge startup boost, background mode & prelaunch. Edge tidak jalan diam-diam di background.",
+  "tags": [
+   "bloatware",
+   "edge",
+   "performance"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge \\ StartupBoostEnabled\nHKLM\\SOFTWARE\\Policies\\Microsoft\\Edge \\ BackgroundModeEnabled\nHKLM\\SOFTWARE\\Policies\\Microsoft\\Edge \\ AllowPrelaunch",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+    "name": "StartupBoostEnabled",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+    "name": "BackgroundModeEnabled",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+    "name": "AllowPrelaunch",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "remove_teams_consumer",
+  "cat": "Bloatware",
+  "label": "Remove Teams Consumer",
+  "desc": "Uninstall app chat Teams bawaan Win11.",
+  "tags": [
+   "bloatware",
+   "teams",
+   "win11"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "PowerShell: Remove-AppxPackage (MicrosoftTeams / MSTeams)",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "powershell",
+     "-NoProfile",
+     "-Command",
+     "Get-AppxPackage -AllUsers MicrosoftTeams | Remove-AppxPackage -AllUsers; Get-AppxPackage -AllUsers MSTeams | Remove-AppxPackage -AllUsers"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "disable_web_search",
+  "cat": "Bloatware",
+  "label": "Disable Web Search",
+  "desc": "Nonaktifkan hasil pencarian Bing dari Start Menu. Pencarian lokal lebih cepat & privat.",
+  "tags": [
+   "privacy",
+   "performance",
+   "ui"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search \\ DisableWebSearch\nHKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search \\ ConnectedSearchUseWeb\nHKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search \\ AllowSearchToUseLocation",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+    "name": "DisableWebSearch",
+    "value": 1,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+    "name": "ConnectedSearchUseWeb",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+    "name": "AllowSearchToUseLocation",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "high_performance_power",
+  "cat": "Performance",
+  "label": "High Performance Power Plan",
+  "desc": "Aktifkan power plan Ultimate Performance. CPU tidak di-throttle, latency minimal.",
+  "tags": [
+   "performance",
+   "power",
+   "latency"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "powercfg",
+     "/setactive",
+     "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "disable_visual_effects",
+  "cat": "Performance",
+  "label": "Disable Visual Effects",
+  "desc": "Nonaktifkan animasi visual, bayangan, dan efek transparan. Mengurangi GPU overhead.",
+  "tags": [
+   "performance",
+   "ui",
+   "gaming"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects \\ VisualFXSetting",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+    "name": "VisualFXSetting",
+    "value": 2,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_startup_delay",
+  "cat": "Performance",
+  "label": "Disable Startup Delay",
+  "desc": "Hilangkan delay startup aplikasi agar app startup langsung jalan tanpa antri.",
+  "tags": [
+   "performance",
+   "boot"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize \\ StartupDelayInMSec",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+    "name": "StartupDelayInMSec",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_background_apps",
+  "cat": "Performance",
+  "label": "Disable Background Apps",
+  "desc": "Cegah app berjalan di background. Hemat RAM & CPU untuk game.",
+  "tags": [
+   "performance",
+   "privacy"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications \\ GlobalUserDisabled",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+    "name": "GlobalUserDisabled",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_animations",
+  "cat": "Performance",
+  "label": "Disable Animations",
+  "desc": "Matikan animasi minimize/maximize window untuk responsivitas lebih cepat.",
+  "tags": [
+   "performance",
+   "ui"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Control Panel\\Desktop\\WindowMetrics \\ MinAnimate",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Desktop\\WindowMetrics",
+    "name": "MinAnimate",
+    "value": 0,
+    "vtype": "sz"
+   }
+  ]
+ },
+ {
+  "id": "set_processor_scheduling",
+  "cat": "Performance",
+  "label": "Processor Scheduling",
+  "desc": "Atur scheduler untuk prioritaskan program foreground (Programs) bukan background.",
+  "tags": [
+   "performance",
+   "gaming",
+   "latency"
+  ],
+  "risk": "medium",
+  "reboot": true,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl \\ Win32PrioritySeparation",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+    "name": "Win32PrioritySeparation",
+    "value": 38,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_prefetcher",
+  "cat": "Performance",
+  "label": "Disable Prefetcher/Superfetch",
+  "desc": "Nonaktifkan SysMain (Superfetch) — ga berguna di SSD, malah boros RAM.",
+  "tags": [
+   "performance",
+   "storage"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters \\ EnablePrefetcher\nHKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters \\ EnableSuperfetch\nHKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters \\ EnableBoottrace",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters",
+    "name": "EnablePrefetcher",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters",
+    "name": "EnableSuperfetch",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters",
+    "name": "EnableBoottrace",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_gamedvr",
+  "cat": "Performance",
+  "label": "Disable GameDVR & AppCapture",
+  "desc": "Matikan Xbox Game Bar & DVR. Mencegah stutter akibat recording di background.",
+  "tags": [
+   "gaming",
+   "performance"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameConfigStore \\ GameDVR_Enabled\nHKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameConfigStore \\ GameDVR_FSEBehaviorMode\nHKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR \\ AppCaptureEnabled\nHKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR \\ AllowGameDVR",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\GameConfigStore",
+    "name": "GameDVR_Enabled",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\GameConfigStore",
+    "name": "GameDVR_FSEBehaviorMode",
+    "value": 2,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+    "name": "AppCaptureEnabled",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
+    "name": "AllowGameDVR",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "set_shutdown_speed",
+  "cat": "Performance",
+  "label": "Faster Shutdown",
+  "desc": "Persingkat waktu shutdown dari 20 detik jadi 2 detik. Ubah WaitToKillServiceTimeout.",
+  "tags": [
+   "performance",
+   "boot"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control \\ WaitToKillServiceTimeout",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control",
+    "name": "WaitToKillServiceTimeout",
+    "value": 2000,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_hibernation",
+  "cat": "Performance",
+  "label": "Disable Hibernation",
+  "desc": "Nonaktifkan hibernasi & hapus hiberfil.sys (bisa 4-16 GB). Hemat space SSD.",
+  "tags": [
+   "storage",
+   "performance"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "powercfg /h off",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "powercfg",
+     "/h",
+     "off"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "disable_widgets",
+  "cat": "Performance",
+  "label": "Disable Widgets",
+  "desc": "Nonaktifkan feed Widgets di taskbar. Hemat CPU & RAM (bbrp %).",
+  "tags": [
+   "performance",
+   "ui",
+   "taskbar"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \\ TaskbarDa",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "TaskbarDa",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_copilot",
+  "cat": "Performance",
+  "label": "Disable Copilot",
+  "desc": "Sembunyikan tombol Copilot dari taskbar. Kurangi clutter.",
+  "tags": [
+   "performance",
+   "ui",
+   "taskbar"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \\ ShowCopilotButton",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "ShowCopilotButton",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "remove_recommended_section",
+  "cat": "Performance",
+  "label": "Remove Recommended Section",
+  "desc": "Sembunyikan Recommended section dari Start Menu. Tampilkan lebih banyak pin.",
+  "tags": [
+   "performance",
+   "ui",
+   "start"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \\ HideRecentJumplists",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "HideRecentJumplists",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "enable_trim",
+  "cat": "Performance",
+  "label": "Enable TRIM",
+  "desc": "Aktifkan perintah TRIM untuk SSD. Jaga performa drive dalam jangka panjang.",
+  "tags": [
+   "performance",
+   "storage",
+   "ssd"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "fsutil behavior set DisableDeleteNotify 0",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "fsutil",
+     "behavior",
+     "set",
+     "DisableDeleteNotify",
+     "0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "enable_long_paths",
+  "cat": "Performance",
+  "label": "Enable Long Paths",
+  "desc": "Aktifkan dukungan path file >260 karakter. Hindari error di beberapa aplikasi.",
+  "tags": [
+   "performance",
+   "developer"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem \\ LongPathsEnabled",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+    "name": "LongPathsEnabled",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_restart_apps",
+  "cat": "Performance",
+  "label": "Disable Restart Apps",
+  "desc": "Cegah Windows membuka ulang aplikasi otomatis setelah reboot. Boot lebih cepat & bersih.",
+  "tags": [
+   "performance",
+   "boot"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \\ Start_RestartApps",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "Start_RestartApps",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_fast_startup",
+  "cat": "Performance",
+  "label": "Disable Fast Startup",
+  "desc": "Matikan Hiberboot. Boot lebih bersih, driver fresh — fix shutdown aneh & driver stuck.",
+  "tags": [
+   "boot",
+   "performance"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power \\ HiberbootEnabled",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+    "name": "HiberbootEnabled",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_reserved_storage",
+  "cat": "Performance",
+  "label": "Disable Reserved Storage",
+  "desc": "Bebaskan ~7GB space yang disiapkan untuk update. Update butuh download ulang.",
+  "tags": [
+   "storage",
+   "update"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "dism /online /set-reservedstoragestate /state:disabled",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "dism",
+     "/online",
+     "/set-reservedstoragestate",
+     "/state:disabled"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "disable_copilot_policy",
+  "cat": "Performance",
+  "label": "Disable Copilot (Policy)",
+  "desc": "Matikan Copilot system-wide via policy — lebih kuat dari hide button.",
+  "tags": [
+   "ai",
+   "privacy",
+   "win11"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot \\ TurnOffWindowsCopilot",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+    "name": "TurnOffWindowsCopilot",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "merge_svchost_threshold",
+  "cat": "Performance",
+  "label": "Merge Svchost Processes",
+  "desc": "Gabungkan proses svchost (butuh RAM >= 4GB). Kurangi overhead proses.",
+  "tags": [
+   "performance",
+   "memory"
+  ],
+  "risk": "medium",
+  "reboot": true,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control \\ SvcHostSplitThresholdInKB",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control",
+    "name": "SvcHostSplitThresholdInKB",
+    "value": 268435456,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_last_access",
+  "cat": "Performance",
+  "label": "Disable Last Access Timestamp",
+  "desc": "Matikan update timestamp last-access di filesystem. Kurangi write SSD.",
+  "tags": [
+   "performance",
+   "storage",
+   "ssd"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "fsutil behavior set disablelastaccess 1",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "fsutil",
+     "behavior",
+     "set",
+     "disablelastaccess",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "show_hidden_files",
+  "cat": "Explorer",
+  "label": "Show Hidden Files",
+  "desc": "Tampilkan file & folder hidden di File Explorer.",
+  "tags": [
+   "explorer",
+   "ui"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \\ Hidden",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "Hidden",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "show_file_extensions",
+  "cat": "Explorer",
+  "label": "Show File Extensions",
+  "desc": "Tampilkan ekstensi file (contoh: .txt, .exe) di File Explorer.",
+  "tags": [
+   "explorer",
+   "ui"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \\ HideFileExt",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "HideFileExt",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_quick_access_recent",
+  "cat": "Explorer",
+  "label": "Disable Quick Access Recent",
+  "desc": "Sembunyikan file terbaru dari Quick Access. Privasi lebih terjaga.",
+  "tags": [
+   "privacy",
+   "explorer"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer \\ ShowRecent",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+    "name": "ShowRecent",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_quick_access_frequent",
+  "cat": "Explorer",
+  "label": "Disable Quick Access Frequent",
+  "desc": "Sembunyikan folder favorit/sering dikunjungi dari Quick Access.",
+  "tags": [
+   "privacy",
+   "explorer"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer \\ ShowFrequent",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+    "name": "ShowFrequent",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "force_classic_context",
+  "cat": "Explorer",
+  "label": "Classic Context Menu (Win11)",
+  "desc": "Kembalikan menu konteks klasik Windows 10 (Shift+F10 style) di Windows 11.",
+  "tags": [
+   "explorer",
+   "ui",
+   "win11"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32",
+    "name": "",
+    "value": "",
+    "vtype": "sz"
+   }
+  ]
+ },
+ {
+  "id": "set_launch_to_this_pc",
+  "cat": "Explorer",
+  "label": "Launch to This PC",
+  "desc": "Set File Explorer default ke This PC, bukan Quick Access.",
+  "tags": [
+   "explorer",
+   "ui"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \\ LaunchTo",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "LaunchTo",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_explorer_ads",
+  "cat": "Explorer",
+  "label": "Disable Explorer Ads",
+  "desc": "Hilangkan iklan/promosi OneDrive di File Explorer.",
+  "tags": [
+   "explorer",
+   "ads"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \\ ShowSyncProviderNotifications",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "ShowSyncProviderNotifications",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_onedrive_autostart",
+  "cat": "Explorer",
+  "label": "Disable OneDrive Autostart",
+  "desc": "OneDrive tidak jalan otomatis saat startup (tanpa uninstall).",
+  "tags": [
+   "onedrive",
+   "boot"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run \\ OneDrive (deleted)",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "regdel",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+    "name": "OneDrive"
+   }
+  ]
+ },
+ {
+  "id": "enable_compact_view",
+  "cat": "Explorer",
+  "label": "Enable Compact View",
+  "desc": "Aktifkan mode compact view di File Explorer dengan spasi lebih rapat.",
+  "tags": [
+   "explorer",
+   "ui"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \\ UseCompactMode",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "UseCompactMode",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_sysmain",
+  "cat": "Services",
+  "label": "Disable SysMain",
+  "desc": "Matikan SysMain (Superfetch). Berguna di HDD, ga diperlukan di SSD modern.",
+  "tags": [
+   "performance",
+   "storage"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\SysMain \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "svc",
+    "name": "SysMain"
+   }
+  ]
+ },
+ {
+  "id": "disable_wsearch",
+  "cat": "Services",
+  "label": "Disable Windows Search",
+  "desc": "Matikan layanan indexing Windows Search. Hemat CPU & disk I/O.",
+  "tags": [
+   "performance",
+   "privacy"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\WSearch \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "svc",
+    "name": "WSearch"
+   }
+  ]
+ },
+ {
+  "id": "disable_diagtrack",
+  "cat": "Services",
+  "label": "Disable DiagTrack",
+  "desc": "Matikan Connected User Experiences and Telemetry service. Hentikan data telemetry.",
+  "tags": [
+   "privacy",
+   "performance"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\DiagTrack \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "svc",
+    "name": "DiagTrack"
+   }
+  ]
+ },
+ {
+  "id": "disable_dmwappush",
+  "cat": "Services",
+  "label": "Disable DMWAppPush",
+  "desc": "Matikan dmwappushservice. Mencegah routing pesan push telemetry.",
+  "tags": [
+   "privacy"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\dmwappushservice \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "svc",
+    "name": "dmwappushservice"
+   }
+  ]
+ },
+ {
+  "id": "disable_remoteregistry",
+  "cat": "Services",
+  "label": "Disable Remote Registry",
+  "desc": "Matikan Remote Registry. Cegah akses registry dari jarak jauh (security).",
+  "tags": [
+   "security"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\RemoteRegistry \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "svc",
+    "name": "RemoteRegistry"
+   }
+  ]
+ },
+ {
+  "id": "disable_autoupdate_restart",
+  "cat": "Services",
+  "label": "Disable Auto Restart Updates",
+  "desc": "Cegah Windows paksa restart setelah update. Matikan reboot otomatis.",
+  "tags": [
+   "privacy",
+   "ui"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU \\ NoAutoRebootWithLoggedOnUsers",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+    "name": "NoAutoRebootWithLoggedOnUsers",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_xbox_services",
+  "cat": "Services",
+  "label": "Disable Xbox Services",
+  "desc": "Matikan Xbox Live Auth, Game Save, dan Networking. Hemat resource gaming.",
+  "tags": [
+   "gaming",
+   "performance"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\XblAuthManager | XboxNetApiSvc | XboxGipSvc \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "svc",
+    "name": "XblAuthManager"
+   },
+   {
+    "kind": "svc",
+    "name": "XboxNetApiSvc"
+   },
+   {
+    "kind": "svc",
+    "name": "XboxGipSvc"
+   }
+  ]
+ },
+ {
+  "id": "disable_wmp_network",
+  "cat": "Services",
+  "label": "Disable WMP Network",
+  "desc": "Nonaktifkan layanan network Windows Media Player. Hemat port & CPU.",
+  "tags": [
+   "privacy",
+   "network"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\WMPNetworkSvc \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "svc",
+    "name": "WMPNetworkSvc"
+   }
+  ]
+ },
+ {
+  "id": "disable_geolocation",
+  "cat": "Services",
+  "label": "Disable Geolocation",
+  "desc": "Matikan layanan geolokasi. Cegah app melacak posisi kamu.",
+  "tags": [
+   "privacy"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\lfsvc \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "svc",
+    "name": "lfsvc"
+   }
+  ]
+ },
+ {
+  "id": "disable_maps",
+  "cat": "Services",
+  "label": "Disable Maps Service",
+  "desc": "Matikan layanan Maps (Downloaded Maps Manager). Hemat storage & network.",
+  "tags": [
+   "privacy",
+   "storage"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\MapsBroker \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "svc",
+    "name": "MapsBroker"
+   }
+  ]
+ },
+ {
+  "id": "disable_biometrics",
+  "cat": "Services",
+  "label": "Disable Biometrics",
+  "desc": "Matikan Windows Biometric Service. Nonaktifkan fingerprint/Face ID sementara.",
+  "tags": [
+   "privacy",
+   "security"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NaturalAuthentication \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "svc",
+    "name": "NaturalAuthentication"
+   }
+  ]
+ },
+ {
+  "id": "disable_tablet",
+  "cat": "Services",
+  "label": "Disable Tablet Input",
+  "desc": "Matikan Touch Keyboard & Handwriting Panel. Berguna untuk non-touch device.",
+  "tags": [
+   "performance"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\TabletInputService \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "svc",
+    "name": "TabletInputService"
+   }
+  ]
+ },
+ {
+  "id": "disable_pca",
+  "cat": "Services",
+  "label": "Disable Program Compatibility",
+  "desc": "Matikan Program Compatibility Assistant (PCA). Cegah notifikasi kompatibilitas palsu.",
+  "tags": [
+   "performance",
+   "ui"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\PcaSvc \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "svc",
+    "name": "PcaSvc"
+   }
+  ]
+ },
+ {
+  "id": "disable_mixed_reality",
+  "cat": "Services",
+  "label": "Disable Mixed Reality",
+  "desc": "Matikan layanan Mixed Reality / Portal. Hemat resource — hanya untuk VR.",
+  "tags": [
+   "performance"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\SharedRealitySvc \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "svc",
+    "name": "SharedRealitySvc"
+   }
+  ]
+ },
+ {
+  "id": "disable_remote_assistance",
+  "cat": "Services",
+  "label": "Disable Remote Assistance",
+  "desc": "Matikan Remote Assistance. Cegah remote takeover — security hardening.",
+  "tags": [
+   "security",
+   "remote"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance \\ fAllowToGetHelp",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Remote Assistance",
+    "name": "fAllowToGetHelp",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_error_reporting",
+  "cat": "Services",
+  "label": "Disable Error Reporting",
+  "desc": "Matikan Windows Error Reporting. Kurangi upload crash data.",
+  "tags": [
+   "privacy",
+   "telemetry"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting \\ Disabled\nHKLM\\SYSTEM\\CurrentControlSet\\Services\\WerSvc \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+    "name": "Disabled",
+    "value": 1,
+    "vtype": "dword"
+   },
+   {
+    "kind": "svc",
+    "name": "WerSvc"
+   }
+  ]
+ },
+ {
+  "id": "disable_print_spooler",
+  "cat": "Services",
+  "label": "Disable Print Spooler",
+  "desc": "Matikan service printer (anti PrintNightmare). DO AT YOUR OWN RISK — printer mati total.",
+  "tags": [
+   "security",
+   "printer"
+  ],
+  "risk": "hard",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Spooler \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "svc",
+    "name": "Spooler"
+   }
+  ]
+ },
+ {
+  "id": "disable_phone_service",
+  "cat": "Services",
+  "label": "Disable Phone Service",
+  "desc": "Matikan PhoneSvc — manajemen telepon dari PC. Aman untuk mayoritas user.",
+  "tags": [
+   "services"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\PhoneSvc \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "svc",
+    "name": "PhoneSvc"
+   }
+  ]
+ },
+ {
+  "id": "disable_retail_demo",
+  "cat": "Services",
+  "label": "Disable Retail Demo",
+  "desc": "Matikan Retail Demo service (mode toko). Tidak berguna untuk user biasa.",
+  "tags": [
+   "services"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\RetailDemo \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "svc",
+    "name": "RetailDemo"
+   }
+  ]
+ },
+ {
+  "id": "disable_windows_update_service",
+  "cat": "Services",
+  "label": "Disable Windows Update Service",
+  "desc": "Matikan service Windows Update. DO AT YOUR OWN RISK — security patch berhenti, update manual via services.msc.",
+  "tags": [
+   "update",
+   "security"
+  ],
+  "risk": "hard",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\wuauserv \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "svc",
+    "name": "wuauserv"
+   }
+  ]
+ },
+ {
+  "id": "disable_uac_prompt",
+  "cat": "Services",
+  "label": "Disable UAC Prompt",
+  "desc": "UAC never notify. DO AT YOUR OWN RISK — malware bebas eksekusi admin tanpa konfirmasi.",
+  "tags": [
+   "security",
+   "uac"
+  ],
+  "risk": "hard",
+  "reboot": true,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System \\ ConsentPromptBehaviorAdmin\nHKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System \\ PromptOnSecureDesktop",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+    "name": "ConsentPromptBehaviorAdmin",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+    "name": "PromptOnSecureDesktop",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_sync",
+  "cat": "Services",
+  "label": "Disable Sync Host",
+  "desc": "Matikan Sync Host. Cegah sync pengaturan, password, dan theme ke cloud.",
+  "tags": [
+   "privacy",
+   "performance"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\OneSyncSvc \\ Start",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "svc",
+    "name": "OneSyncSvc"
+   }
+  ]
+ },
+ {
+  "id": "disable_ipv6",
+  "cat": "Network",
+  "label": "Disable IPv6",
+  "desc": "Prefer IPv4 daripada IPv6. Bisa kurangi latency jika ISP tidak support IPv6 stabil.",
+  "tags": [
+   "network",
+   "latency"
+  ],
+  "risk": "hard",
+  "reboot": true,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters \\ DisabledComponents",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+    "name": "DisabledComponents",
+    "value": 32,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "increase_tcp_scaling",
+  "cat": "Network",
+  "label": "Disable TCP Auto-Tuning",
+  "desc": "Nonaktifkan TCP auto-tuning. Mencegah buffer bloat, stabilkan latency game.",
+  "tags": [
+   "network",
+   "latency"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "netsh int tcp set global autotuninglevel=disabled",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "netsh",
+     "int",
+     "tcp",
+     "set",
+     "global",
+     "autotuninglevel=disabled"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "disable_firewall_notif",
+  "cat": "Network",
+  "label": "Disable Firewall Notifications",
+  "desc": "Nonaktifkan notifikasi popup Windows Defender Firewall.",
+  "tags": [
+   "network",
+   "ui"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "netsh advfirewall set allprofiles settings notifications disable",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "netsh",
+     "advfirewall",
+     "set",
+     "allprofiles",
+     "settings",
+     "notifications",
+     "disable"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "disable_nagle",
+  "cat": "Network",
+  "label": "Disable Nagle's Algorithm",
+  "desc": "Nonaktifkan algoritma Nagle. Packet kecil langsung dikirim tanpa delay — kurangi latency.",
+  "tags": [
+   "network",
+   "latency",
+   "gaming"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Microsoft\\MSMQ\\Parameters \\ TCPNoDelay",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\MSMQ\\Parameters",
+    "name": "TCPNoDelay",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "enable_rss",
+  "cat": "Network",
+  "label": "Enable RSS",
+  "desc": "Aktifkan Receive Side Scaling. Distribusi beban network ke semua core CPU.",
+  "tags": [
+   "network",
+   "performance"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "netsh int tcp set global rss=enabled",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "netsh",
+     "int",
+     "tcp",
+     "set",
+     "global",
+     "rss=enabled"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "disable_tcp_timestamps",
+  "cat": "Network",
+  "label": "Disable TCP Timestamps",
+  "desc": "Nonaktifkan TCP timestamps. Kurangi overhead header TCP — hemat CPU.",
+  "tags": [
+   "network",
+   "performance"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "netsh int tcp set global timestamps=disabled",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "netsh",
+     "int",
+     "tcp",
+     "set",
+     "global",
+     "timestamps=disabled"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "set_initial_rto",
+  "cat": "Network",
+  "label": "Set Initial RTO",
+  "desc": "Set Retransmission Timeout ke 1 detik (default 3). Recovery lebih cepat dari packet loss.",
+  "tags": [
+   "network",
+   "latency"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "netsh int tcp set global initialRto=2000",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "netsh",
+     "int",
+     "tcp",
+     "set",
+     "global",
+     "initialRto=2000"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cap_delivery_opt",
+  "cat": "Network",
+  "label": "Cap Delivery Optimization",
+  "desc": "Batasi bandwidth Delivery Optimization. Cegah update makan bandwidth game.",
+  "tags": [
+   "network",
+   "performance"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Config \\ DOMaxBackgroundDownloadBandwidth\nHKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Config \\ DOMaxForegroundDownloadBandwidth\nHKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Config \\ DOMaxUploadBandwidth",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Config",
+    "name": "DOMaxBackgroundDownloadBandwidth",
+    "value": 100,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Config",
+    "name": "DOMaxForegroundDownloadBandwidth",
+    "value": 1000,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Config",
+    "name": "DOMaxUploadBandwidth",
+    "value": 50,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_delivery_optimization",
+  "cat": "Network",
+  "label": "Disable Delivery Optimization",
+  "desc": "Nonaktifkan P2P update. Cegah upload/download dari PC lain sama sekali.",
+  "tags": [
+   "network",
+   "performance"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Config \\ DODownloadMode\nHKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization \\ DODownloadMode",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Config",
+    "name": "DODownloadMode",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+    "name": "DODownloadMode",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_llmnr",
+  "cat": "Network",
+  "label": "Disable LLMNR",
+  "desc": "Matikan name resolution multicast — anti spoofing MITM di LAN.",
+  "tags": [
+   "network",
+   "security"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient \\ EnableMulticast",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient",
+    "name": "EnableMulticast",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_wpad",
+  "cat": "Network",
+  "label": "Disable WPAD",
+  "desc": "Matikan auto-deteksi proxy — anti MITM. Proxy manual tetap jalan.",
+  "tags": [
+   "network",
+   "security"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\WinHttp \\ DisableWpad",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\WinHttp",
+    "name": "DisableWpad",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_lmhosts",
+  "cat": "Network",
+  "label": "Disable LMHOSTS",
+  "desc": "Matikan lookup file LMHOSTS — pelengkap anti MITM.",
+  "tags": [
+   "network",
+   "security"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters \\ EnableLMHOSTS",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters",
+    "name": "EnableLMHOSTS",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_automatic_driver_updates",
+  "cat": "Network",
+  "label": "Disable Auto Driver Updates",
+  "desc": "Cegah Windows Update ganti driver GPU/chipset otomatis. Hindari konflik.",
+  "tags": [
+   "network",
+   "drivers",
+   "gpu"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate \\ ExcludeWUDriversInQualityUpdate\nHKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DriverSearching \\ SearchOrderConfig",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+    "name": "ExcludeWUDriversInQualityUpdate",
+    "value": 1,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DriverSearching",
+    "name": "SearchOrderConfig",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_mouse_accel",
+  "cat": "Input & UI",
+  "label": "Disable Mouse Acceleration",
+  "desc": "Matikan Enhance Pointer Precision. Gerakan mouse 1:1 raw input — krusial untuk FPS.",
+  "tags": [
+   "input",
+   "gaming"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "Control Panel\\Mouse \\ MouseSpeed\nControl Panel\\Mouse \\ MouseThreshold1\nControl Panel\\Mouse \\ MouseThreshold2",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Mouse",
+    "name": "MouseSpeed",
+    "value": "0",
+    "vtype": "sz"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Mouse",
+    "name": "MouseThreshold1",
+    "value": "0",
+    "vtype": "sz"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Mouse",
+    "name": "MouseThreshold2",
+    "value": "0",
+    "vtype": "sz"
+   }
+  ]
+ },
+ {
+  "id": "set_input_buffer",
+  "cat": "Input & UI",
+  "label": "Set Input Buffer Size",
+  "desc": "Tambah buffer input jadi 64 (default 8). Kurangi packet loss pada USB input.",
+  "tags": [
+   "input",
+   "gaming"
+  ],
+  "risk": "medium",
+  "reboot": true,
+  "admin": true,
+  "paths": "SYSTEM\\CurrentControlSet\\Services\\kbdclass\\Parameters \\ KeyboardDataQueueSize\nSYSTEM\\CurrentControlSet\\Services\\mouclass\\Parameters \\ MouseDataQueueSize",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Services\\kbdclass\\Parameters",
+    "name": "KeyboardDataQueueSize",
+    "value": 64,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Services\\mouclass\\Parameters",
+    "name": "MouseDataQueueSize",
+    "value": 64,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_usb_suspend",
+  "cat": "Input & UI",
+  "label": "Disable USB Selective Suspend",
+  "desc": "Cegah USB perangkat tidur otomatis. Fix disconnect & kurangi input lag.",
+  "tags": [
+   "input",
+   "performance"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\USB \\ DisableSelectiveSuspend",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Services\\USB",
+    "name": "DisableSelectiveSuspend",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "set_menu_delay",
+  "cat": "Input & UI",
+  "label": "Faster Menu Show Delay",
+  "desc": "Turunkan MenuShowDelay dari 400ms ke 10ms. Navigasi menu jauh lebih responsif.",
+  "tags": [
+   "ui",
+   "performance"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Control Panel\\Desktop \\ MenuShowDelay",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Desktop",
+    "name": "MenuShowDelay",
+    "value": "10",
+    "vtype": "sz"
+   }
+  ]
+ },
+ {
+  "id": "fast_keyboard_repeat",
+  "cat": "Input & UI",
+  "label": "Max Keyboard Repeat Rate",
+  "desc": "Set repeat rate keyboard maksimal (delay 0, speed 31). Typing & key repeat lebih responsif.",
+  "tags": [
+   "input",
+   "keyboard"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Control Panel\\Keyboard \\ KeyboardSpeed\nHKCU\\Control Panel\\Keyboard \\ KeyboardDelay",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Keyboard",
+    "name": "KeyboardSpeed",
+    "value": "31",
+    "vtype": "sz"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Keyboard",
+    "name": "KeyboardDelay",
+    "value": "0",
+    "vtype": "sz"
+   }
+  ]
+ },
+ {
+  "id": "disable_aero_shake",
+  "cat": "Input & UI",
+  "label": "Disable Aero Shake",
+  "desc": "Cegah window lain minimize saat kamu shake/goyang satu window.",
+  "tags": [
+   "ui",
+   "window"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \\ DisallowShaking",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "DisallowShaking",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "hide_taskbar_search",
+  "cat": "Input & UI",
+  "label": "Hide Taskbar Search & Task View",
+  "desc": "Sembunyikan kotak Search & tombol Task View dari taskbar (Win11). Taskbar lebih bersih.",
+  "tags": [
+   "ui",
+   "taskbar",
+   "win11"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search \\ SearchboxTaskbarMode\nHKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \\ ShowTaskViewButton",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+    "name": "SearchboxTaskbarMode",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "ShowTaskViewButton",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_sticky_keys",
+  "cat": "Input & UI",
+  "label": "Disable Sticky Keys Prompt",
+  "desc": "Matikan popup Sticky/Filter/Toggle Keys saat tekan Shift 5x.",
+  "tags": [
+   "input",
+   "keyboard",
+   "gaming"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Control Panel\\Accessibility\\StickyKeys \\ Flags\nHKCU\\Control Panel\\Accessibility\\ToggleKeys \\ Flags\nHKCU\\Control Panel\\Accessibility\\Keyboard Response \\ Flags",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Accessibility\\StickyKeys",
+    "name": "Flags",
+    "value": "506",
+    "vtype": "sz"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Accessibility\\ToggleKeys",
+    "name": "Flags",
+    "value": "506",
+    "vtype": "sz"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Control Panel\\Accessibility\\Keyboard Response",
+    "name": "Flags",
+    "value": "122",
+    "vtype": "sz"
+   }
+  ]
+ },
+ {
+  "id": "hide_taskbar_chat",
+  "cat": "Input & UI",
+  "label": "Hide Taskbar Chat",
+  "desc": "Sembunyikan icon Chat/Teams dari taskbar (Win11).",
+  "tags": [
+   "ui",
+   "taskbar",
+   "win11"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \\ TaskbarMn",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "TaskbarMn",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "taskbar_align_left",
+  "cat": "Input & UI",
+  "label": "Taskbar Align Left (Win11)",
+  "desc": "Ikon taskbar rata kiri seperti Windows 10.",
+  "tags": [
+   "ui",
+   "taskbar",
+   "win11"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \\ TaskbarAl",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "TaskbarAl",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_snap_assist",
+  "cat": "Input & UI",
+  "label": "Disable Snap Assist Flyout",
+  "desc": "Matikan popup saran layout saat snap window (Win11).",
+  "tags": [
+   "ui",
+   "window",
+   "win11"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \\ EnableSnapAssistFlyout",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "EnableSnapAssistFlyout",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "show_seconds_clock",
+  "cat": "Input & UI",
+  "label": "Show Seconds in Clock",
+  "desc": "Tampilkan detik di jam taskbar (Win11).",
+  "tags": [
+   "ui",
+   "taskbar"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \\ ShowSecondsInSystemClock",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "ShowSecondsInSystemClock",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_transparency",
+  "cat": "Input & UI",
+  "label": "Disable Transparency",
+  "desc": "Nonaktifkan efek transparansi (Mica/Acrylic). Hemat GPU resource.",
+  "tags": [
+   "ui",
+   "performance",
+   "gaming"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize \\ EnableTransparency",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+    "name": "EnableTransparency",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_hpet",
+  "cat": "Latency",
+  "label": "Disable HPET (needs reboot)",
+  "desc": "Nonaktifkan HPET (High Precision Event Timer). Paksa timer ke APIC/TSC — lebih stabil untuk game.",
+  "tags": [
+   "latency",
+   "gaming",
+   "reboot"
+  ],
+  "risk": "hard",
+  "reboot": true,
+  "admin": true,
+  "paths": "bcdedit /set useplatformclock false",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "bcdedit",
+     "/set",
+     "useplatformclock",
+     "false"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "disable_network_throttling",
+  "cat": "Latency",
+  "label": "Disable Network Throttling",
+  "desc": "Nonaktifkan throttling network di registry. Hapus batasan bandwidth agresif Windows.",
+  "tags": [
+   "network",
+   "latency"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile \\ NetworkThrottlingIndex",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+    "name": "NetworkThrottlingIndex",
+    "value": 4294967295,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "set_system_responsiveness",
+  "cat": "Latency",
+  "label": "Max System Responsiveness",
+  "desc": "Set system responsiveness ke 100% di registry. CPU prioritaskan input & audio.",
+  "tags": [
+   "latency",
+   "performance"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile \\ SystemResponsiveness",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+    "name": "SystemResponsiveness",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "enable_game_mode",
+  "cat": "Latency",
+  "label": "Enable Game Mode",
+  "desc": "Aktifkan Game Mode. Windows prioritasin game process & suppress background update.",
+  "tags": [
+   "gaming",
+   "performance"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Microsoft\\GameBar \\ AllowAutoGameMode\nHKCU\\Software\\Microsoft\\GameBar \\ AutoGameModeEnabled",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\GameBar",
+    "name": "AllowAutoGameMode",
+    "value": 1,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "Software\\Microsoft\\GameBar",
+    "name": "AutoGameModeEnabled",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "enable_hags",
+  "cat": "Latency",
+  "label": "Enable GPU Hardware Scheduling",
+  "desc": "Aktifkan HAGS. Scheduler GPU dialihkan dari CPU ke GPU — kurangi latency render.",
+  "tags": [
+   "gaming",
+   "latency",
+   "gpu"
+  ],
+  "risk": "medium",
+  "reboot": true,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers \\ HwSchMode",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+    "name": "HwSchMode",
+    "value": 2,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "set_ctcp_congestion",
+  "cat": "Latency",
+  "label": "Set TCP Congestion -> CTCP",
+  "desc": "Ganti algoritma congestion ke CTCP. Lebih efisien di koneksi modern.",
+  "tags": [
+   "network",
+   "latency"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "netsh int tcp set supplemental template=internet congestionprovider=ctcp",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "netsh",
+     "int",
+     "tcp",
+     "set",
+     "supplemental",
+     "template=internet",
+     "congestionprovider=ctcp"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "set_mmcss_gaming",
+  "cat": "Latency",
+  "label": "MMCSS Gaming Priority",
+  "desc": "Set MMCSS (Multimedia Class Scheduler) prioritas gaming. Kurangi audio/video crackle.",
+  "tags": [
+   "latency",
+   "gaming",
+   "audio"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games \\ GPU Priority\nHKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games \\ Priority\nHKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games \\ Scheduling Category\nHKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games \\ SFIO Priority",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+    "name": "GPU Priority",
+    "value": 8,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+    "name": "Priority",
+    "value": 6,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+    "name": "Scheduling Category",
+    "value": "High",
+    "vtype": "sz"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+    "name": "SFIO Priority",
+    "value": "High",
+    "vtype": "sz"
+   }
+  ]
+ },
+ {
+  "id": "disable_power_throttling",
+  "cat": "Latency",
+  "label": "Disable Power Throttling",
+  "desc": "Nonaktifkan power throttling (proses tidak di-throttle di background).",
+  "tags": [
+   "performance",
+   "power",
+   "latency"
+  ],
+  "risk": "medium",
+  "reboot": true,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling \\ PowerThrottlingOff",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling",
+    "name": "PowerThrottlingOff",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_paging_executive",
+  "cat": "Latency",
+  "label": "Disable Paging Executive",
+  "desc": "Pages tetap di RAM, tidak di-paging ke disk. Kurangi stutter (butuh RAM cukup).",
+  "tags": [
+   "performance",
+   "memory",
+   "latency"
+  ],
+  "risk": "hard",
+  "reboot": true,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management \\ DisablePagingExecutive",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+    "name": "DisablePagingExecutive",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_ram_compression",
+  "cat": "Latency",
+  "label": "Disable RAM Compression",
+  "desc": "Nonaktifkan kompresi RAM Windows. Kurangi CPU load — berguna jika RAM cukup.",
+  "tags": [
+   "performance",
+   "memory"
+  ],
+  "risk": "hard",
+  "reboot": true,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management \\ DisableCompression\npowershell -NoProfile -Command Disable-MMAgent -MemoryCompression",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+    "name": "DisableCompression",
+    "value": 1,
+    "vtype": "dword"
+   },
+   {
+    "kind": "cmd",
+    "argv": [
+     "powershell",
+     "-NoProfile",
+     "-Command",
+     "Disable-MMAgent -MemoryCompression"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "enable_platform_tick",
+  "cat": "Latency",
+  "label": "Enable Platform Tick",
+  "desc": "Aktifkan platform tick timer. Bermanfaat untuk precision timing di game.",
+  "tags": [
+   "latency",
+   "gaming"
+  ],
+  "risk": "hard",
+  "reboot": true,
+  "admin": true,
+  "paths": "bcdedit /set useplatformtick yes",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "bcdedit",
+     "/set",
+     "useplatformtick",
+     "yes"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "disable_dynamic_tick",
+  "cat": "Latency",
+  "label": "Disable Dynamic Tick",
+  "desc": "Nonaktifkan dynamic tick (tickless idle). Stabilkan timer untuk aplikasi real-time.",
+  "tags": [
+   "latency",
+   "gaming"
+  ],
+  "risk": "hard",
+  "reboot": true,
+  "admin": true,
+  "paths": "bcdedit /set disabledynamictick yes",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "bcdedit",
+     "/set",
+     "disabledynamictick",
+     "yes"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "disable_gpu_tdr",
+  "cat": "Latency",
+  "label": "Disable GPU TDR",
+  "desc": "Nonaktifkan GPU TDR (Timeout Detection & Recovery). Cegah driver reset saat render berat.",
+  "tags": [
+   "gpu",
+   "gaming",
+   "latency"
+  ],
+  "risk": "hard",
+  "reboot": true,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers \\ TdrLevel",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+    "name": "TdrLevel",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "set_nvidia_powermizer",
+  "cat": "Latency",
+  "label": "NVIDIA PowerMizer Max Perf",
+  "desc": "Set NVIDIA GPU ke mode maximum performance. Mencegah downclock otomatis.",
+  "tags": [
+   "gpu",
+   "gaming",
+   "nvidia"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Power \\ PowerMizerEnable\nHKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Power \\ PowerMizerMode",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Power",
+    "name": "PowerMizerEnable",
+    "value": 1,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Power",
+    "name": "PowerMizerMode",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_vbs",
+  "cat": "Latency",
+  "label": "Disable VBS/HVCI",
+  "desc": "Nonaktifkan Virtualization Based Security / Memory Integrity. +5-8% FPS di banyak game — tapi proteksi kernel-level berkurang.",
+  "tags": [
+   "gaming",
+   "security",
+   "fps"
+  ],
+  "risk": "hard",
+  "reboot": true,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity \\ Enabled\nHKLM\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard \\ EnableVirtualizationBasedSecurity",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity",
+    "name": "Enabled",
+    "value": 0,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+    "name": "EnableVirtualizationBasedSecurity",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "classic_f8_menu",
+  "cat": "Latency",
+  "label": "Classic F8 Boot Menu",
+  "desc": "Kembalikan menu F8 Advanced Startup klasik untuk recovery cepat.",
+  "tags": [
+   "boot",
+   "recovery"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "bcdedit /set bootmenupolicy legacy",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "bcdedit",
+     "/set",
+     "bootmenupolicy",
+     "legacy"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tsc_sync_policy",
+  "cat": "Latency",
+  "label": "TSC Sync Policy Enhanced",
+  "desc": "Timer sync antar-core lebih presisi via BCD. Reboot wajib.",
+  "tags": [
+   "latency",
+   "timer",
+   "reboot"
+  ],
+  "risk": "medium",
+  "reboot": true,
+  "admin": true,
+  "paths": "bcdedit /set tscsyncpolicy enhanced",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "bcdedit",
+     "/set",
+     "tscsyncpolicy",
+     "enhanced"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "processor_boost_aggressive",
+  "cat": "Latency",
+  "label": "Processor Boost Aggressive",
+  "desc": "Boost clock CPU agresif (PERFBOOSTMODE 2). Laptop: boros battery.",
+  "tags": [
+   "performance",
+   "power",
+   "cpu"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "powercfg -setacvalueindex SCHEME_CURRENT SUB_PROCESSOR PERFBOOSTMODE 2",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "powercfg",
+     "-setacvalueindex",
+     "SCHEME_CURRENT",
+     "SUB_PROCESSOR",
+     "PERFBOOSTMODE",
+     "2"
+    ]
+   },
+   {
+    "kind": "cmd",
+    "argv": [
+     "powercfg",
+     "-setactive",
+     "SCHEME_CURRENT"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "disable_large_system_cache",
+  "cat": "Latency",
+  "label": "Disable LargeSystemCache",
+  "desc": "Prioritaskan RAM untuk aplikasi, bukan file cache. Kurangi stutter saat RAM penuh.",
+  "tags": [
+   "performance",
+   "memory"
+  ],
+  "risk": "medium",
+  "reboot": true,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management \\ LargeSystemCache",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+    "name": "LargeSystemCache",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_family_safety_tasks",
+  "cat": "Tasks",
+  "label": "Disable Family Safety Tasks",
+  "desc": "Matikan task monitor Family Safety.",
+  "tags": [
+   "privacy",
+   "tasks"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "schtasks /Change /Disable (Family Safety Monitor + Telemetry)",
+  "combine": "any",
+  "ops": [
+   {
+    "kind": "task",
+    "path": "\\Microsoft\\Windows\\Family Safety\\Family Safety Monitor"
+   },
+   {
+    "kind": "task",
+    "path": "\\Microsoft\\Windows\\Family Safety\\Family Safety Telemetry"
+   }
+  ]
+ },
+ {
+  "id": "disable_ssd_defrag",
+  "cat": "Tasks",
+  "label": "Disable Scheduled Defrag",
+  "desc": "Matikan defrag terjadwal — SSD tidak butuh defrag.",
+  "tags": [
+   "storage",
+   "ssd",
+   "tasks"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "schtasks /Change /Disable (\\Microsoft\\Windows\\Defrag\\ScheduledDefrag)",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "task",
+    "path": "\\Microsoft\\Windows\\Defrag\\ScheduledDefrag"
+   }
+  ]
+ },
+ {
+  "id": "remove_bloatware",
+  "cat": "Bloatware",
+  "label": "Remove Bloatware Apps",
+  "desc": "Hapus app bawaan seperti Candy Crush, Instagram, TikTok, Netflix, dll (28 apps).",
+  "tags": [
+   "bloatware",
+   "storage",
+   "performance"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "PowerShell: Remove-AppxPackage (28 apps)",
+  "combine": "all",
+  "ops": []
+ },
+ {
+  "id": "set_game_priority",
+  "cat": "Performance",
+  "label": "Game Priority + FSO",
+  "desc": "Priority CPU tinggi + Fullscreen Optimization dinonaktifkan untuk 17 game/streaming EXE.",
+  "tags": [
+   "gaming",
+   "performance",
+   "latency"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\<game>\\PerfOptions \\ CpuPriorityClass",
+  "combine": "all",
+  "ops": []
+ },
+ {
+  "id": "remove_oneDrive",
+  "cat": "Explorer",
+  "label": "Remove OneDrive",
+  "desc": "Uninstall OneDrive sepenuhnya. Hapus dari sidebar Explorer.",
+  "tags": [
+   "bloatware",
+   "explorer"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "C:\\Windows\\SysWOW64\\OneDriveSetup.exe /uninstall",
+  "combine": "all",
+  "ops": []
+ },
+ {
+  "id": "clean_context_menu",
+  "cat": "Explorer",
+  "label": "Clean Context Menu",
+  "desc": "Bersihkan menu konteks dari entry lama seperti 'Give access to', 'Include in library', dll.",
+  "tags": [
+   "explorer",
+   "ui"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Blocked \\ <CLSID>",
+  "combine": "all",
+  "ops": []
+ },
+ {
+  "id": "block_telemetry_hosts",
+  "cat": "Network",
+  "label": "Block 29 Telemetry Hosts",
+  "desc": "Blokir 29 host telemetry Microsoft via hosts file. Cegah data keluar.",
+  "tags": [
+   "privacy",
+   "network"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "C:\\Windows\\System32\\drivers\\etc\\hosts (+29 host)",
+  "combine": "all",
+  "ops": []
+ },
+ {
+  "id": "optimize_nic",
+  "cat": "Network",
+  "label": "Optimize NIC Latency",
+  "desc": "Matikan LSO, interrupt moderation & power saving di semua network adapter. Latency turun — reboot NIC disarankan.",
+  "tags": [
+   "network",
+   "latency",
+   "gaming"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e972-e325-11ce-bfc1-08002be10318}\\<idx> \\ *LsoV2IPv4 / *LsoV2IPv6 / *InterruptModeration / PnPCapabilities",
+  "combine": "all",
+  "ops": []
+ },
+ {
+  "id": "optimize_power_settings",
+  "cat": "Latency",
+  "label": "Optimize Power Settings",
+  "desc": "Optimasi power plan: nonaktifkan C-States deep sleep, set processor throttle 0%.",
+  "tags": [
+   "power",
+   "latency",
+   "performance"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "powercfg: USBSELECTIVESUSPEND=0; PCIe ASPM=0; PROCTHROTTLEMAX=100",
+  "combine": "all",
+  "ops": []
+ },
+ {
+  "id": "set_amd_gpu_perf",
+  "cat": "Latency",
+  "label": "AMD GPU Max Performance",
+  "desc": "Set AMD GPU target frame rate ke 0. Mencegah power saving turunkan perf.",
+  "tags": [
+   "gpu",
+   "gaming",
+   "amd"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}\\<idx>\\AMD\\Performance \\ TargetFrameRate",
+  "combine": "all",
+  "ops": []
+ },
+ {
+  "id": "disable_telemetry_tasks",
+  "cat": "Tasks",
+  "label": "Disable Telemetry Tasks",
+  "desc": "Nonaktifkan 24 task telemetry: Compatibility Appraiser, CEIP, UsbCeip, dll.",
+  "tags": [
+   "privacy",
+   "performance"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "schtasks /Change /Disable (24 telemetry tasks)",
+  "combine": "all",
+  "ops": []
+ },
+ {
+  "id": "disable_other_tasks",
+  "cat": "Tasks",
+  "label": "Disable Other Tasks",
+  "desc": "Nonaktifkan 7 task lain: Proxy, DiskDiagnostic, Location, WiFi, Bluetooth, dll.",
+  "tags": [
+   "privacy",
+   "performance"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "schtasks /Change /Disable (7 other tasks)",
+  "combine": "all",
+  "ops": []
+ },
+ {
+  "id": "create_restore_point",
+  "cat": "Tools",
+  "label": "System Restore Point",
+  "desc": "Buat Windows System Restore Point sebagai safety checkpoint sebelum perubahan.",
+  "tags": [
+   "backup",
+   "safety"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "PowerShell: Checkpoint-Computer",
+  "combine": "all",
+  "ops": []
+ },
+ {
+  "id": "core_parking_off",
+  "cat": "Latency",
+  "label": "Disable Core Parking",
+  "desc": "Semua core tetap aktif (tidak diparkir). Frame-time lebih stabil saat gaming.",
+  "tags": [
+   "gaming",
+   "latency",
+   "performance"
+  ],
+  "risk": "medium",
+  "reboot": true,
+  "admin": true,
+  "paths": "powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR CPMINCORES 100\npowercfg /setdcvalueindex SCHEME_CURRENT SUB_PROCESSOR CPMINCORES 100",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "powercfg",
+     "/setacvalueindex",
+     "SCHEME_CURRENT",
+     "SUB_PROCESSOR",
+     "CPMINCORES",
+     "100"
+    ]
+   },
+   {
+    "kind": "cmd",
+    "argv": [
+     "powercfg",
+     "/setdcvalueindex",
+     "SCHEME_CURRENT",
+     "SUB_PROCESSOR",
+     "CPMINCORES",
+     "100"
+    ]
+   },
+   {
+    "kind": "cmd",
+    "argv": [
+     "powercfg",
+     "/setactive",
+     "SCHEME_CURRENT"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "disable_ecn",
+  "cat": "Network",
+  "label": "Disable ECN",
+  "desc": "Matikan Explicit Congestion Notification (default ON di Win11). Hindari retransmit aneh di sebagian ISP.",
+  "tags": [
+   "network",
+   "latency",
+   "gaming"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "netsh int tcp set global ecn=disabled",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "cmd",
+    "argv": [
+     "netsh",
+     "int",
+     "tcp",
+     "set",
+     "global",
+     "ecn=disabled"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tcp_ack_frequency",
+  "cat": "Network",
+  "label": "TcpAckFrequency + TCPNoDelay",
+  "desc": "ACK langsung dikirim di setiap interface aktif. Lawan Nagle di level adapter.",
+  "tags": [
+   "network",
+   "latency",
+   "gaming"
+  ],
+  "risk": "medium",
+  "reboot": true,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\* \\ TcpAckFrequency\nHKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\* \\ TCPNoDelay",
+  "combine": "all",
+  "ops": []
+ },
+ {
+  "id": "disable_page_combining",
+  "cat": "Performance",
+  "label": "Disable Page Combining",
+  "desc": "Matikan memory page combining. Kurangi overhead memory manager (butuh RAM cukup).",
+  "tags": [
+   "performance",
+   "latency"
+  ],
+  "risk": "medium",
+  "reboot": true,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management \\ DisablePageCombining",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+    "name": "DisablePageCombining",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "mmcss_audio_priority",
+  "cat": "Latency",
+  "label": "MMCSS Audio Priority",
+  "desc": "Naikkan prioritas task audio MMCSS. Latency audio turun, crackle berkurang.",
+  "tags": [
+   "latency",
+   "gaming"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Audio \\ Priority\nHKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Audio \\ Scheduling Category\nHKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Audio \\ SFIO Priority",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Audio",
+    "name": "Priority",
+    "value": 6,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Audio",
+    "name": "Scheduling Category",
+    "value": "High",
+    "vtype": "sz"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Audio",
+    "name": "SFIO Priority",
+    "value": "High",
+    "vtype": "sz"
+   }
+  ]
+ },
+ {
+  "id": "disable_folder_type_discovery",
+  "cat": "Explorer",
+  "label": "Disable Folder Type Discovery",
+  "desc": "Cegah Explorer menebak tipe folder. Hilangkan 'optimize this folder' yang ngaco.",
+  "tags": [
+   "explorer",
+   "ui"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\Bags\\AllFolders\\Shell \\ FolderType",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\Bags\\AllFolders\\Shell",
+    "name": "FolderType",
+    "value": "NotSpecified",
+    "vtype": "sz"
+   }
+  ]
+ },
+ {
+  "id": "disable_storage_sense",
+  "cat": "Explorer",
+  "label": "Disable Storage Sense",
+  "desc": "Matikan pembersihan otomatis Storage Sense. File tidak dihapus tanpa izin.",
+  "tags": [
+   "explorer",
+   "privacy"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy \\ 01",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy",
+    "name": "01",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_defender_samples",
+  "cat": "Privacy",
+  "label": "Disable Defender Sample Upload",
+  "desc": "Windows Defender tidak mengirim sample file ke Microsoft. Realtime scan tetap aktif.",
+  "tags": [
+   "privacy",
+   "telemetry"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Spynet \\ SubmitSamplesConsent",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Spynet",
+    "name": "SubmitSamplesConsent",
+    "value": 2,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_wns_push",
+  "cat": "Privacy",
+  "label": "Disable WNS Push Notifications",
+  "desc": "Matikan push notification cloud (WNS). Tidak ada notifikasi app lewat internet.",
+  "tags": [
+   "privacy",
+   "telemetry"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications \\ NoCloudApplicationNotification",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+    "name": "NoCloudApplicationNotification",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "release_qos_bandwidth",
+  "cat": "Network",
+  "label": "Release QoS Bandwidth Reserve",
+  "desc": "Lepaskan reservasi bandwidth 20% untuk QoS agar traffic game tidak mengantre.",
+  "tags": [
+   "network",
+   "latency",
+   "bandwidth"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS \\ Highest Percentage",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\QoS",
+    "name": "Highest Percentage",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_nic_power_saving",
+  "cat": "Network",
+  "label": "Disable NIC Power Saving",
+  "desc": "Matikan Flow Control, Green Ethernet, dan EEE di semua adapter jaringan. Kurangi delay saat burst; beberapa adapter mungkin perlu diaktifkan kembali.",
+  "tags": [
+   "network",
+   "latency",
+   "nic"
+  ],
+  "risk": "medium",
+  "reboot": false,
+  "admin": true,
+  "paths": "Custom: loop 16 indeks adapter (FlowControl / GreenEthernet / EEE = 0)",
+  "combine": "all",
+  "ops": []
+ },
+ {
+  "id": "disable_thumbnails",
+  "cat": "Explorer",
+  "label": "Disable Thumbnails & Cache",
+  "desc": "Tampilkan ikon saja dan matikan cache thumbnail. Kurangi I/O Explorer, berguna di HDD atau SSD hampir penuh.",
+  "tags": [
+   "explorer",
+   "performance",
+   "io"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": false,
+  "paths": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \\ IconsOnly\nHKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \\ DisableThumbnailCache",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "IconsOnly",
+    "value": 1,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "name": "DisableThumbnailCache",
+    "value": 1,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "block_bloatware_reinstall",
+  "cat": "Bloatware",
+  "label": "Block Bloatware Reinstall",
+  "desc": "Cegah Windows menginstal ulang app promosi lewat Consumer Features dan Content Delivery Manager setelah update.",
+  "tags": [
+   "bloatware",
+   "privacy"
+  ],
+  "risk": "safe",
+  "reboot": false,
+  "admin": true,
+  "paths": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent \\ DisableWindowsConsumerFeatures\nHKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager \\ SilentInstalledAppsEnabled",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+    "name": "DisableWindowsConsumerFeatures",
+    "value": 1,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKCU",
+    "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+    "name": "SilentInstalledAppsEnabled",
+    "value": 0,
+    "vtype": "dword"
+   }
+  ]
+ },
+ {
+  "id": "disable_cpu_mitigations",
+  "cat": "Latency",
+  "label": "Disable Spectre/Meltdown Mitigations",
+  "desc": "PERINGATAN: mematikan mitigasi eksekusi spekulatif CPU. Bisa menaikkan FPS pada CPU lama, tapi membuka kerentanan keamanan serius. Aktifkan hanya jika Anda paham risikonya. Perlu reboot.",
+  "tags": [
+   "latency",
+   "cpu",
+   "security"
+  ],
+  "risk": "hard",
+  "reboot": true,
+  "admin": true,
+  "paths": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management \\ FeatureSettingsOverride\nHKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management \\ FeatureSettingsOverrideMask",
+  "combine": "all",
+  "ops": [
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+    "name": "FeatureSettingsOverride",
+    "value": 3,
+    "vtype": "dword"
+   },
+   {
+    "kind": "reg",
+    "hive": "HKLM",
+    "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+    "name": "FeatureSettingsOverrideMask",
+    "value": 3,
+    "vtype": "dword"
+   }
+  ]
+ }
+]

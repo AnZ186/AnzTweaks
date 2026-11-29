@@ -1,0 +1,502 @@
+{
+ "always": [
+  [
+   "Privacy",
+   "Disable Telemetry"
+  ],
+  [
+   "Privacy",
+   "Disable Cortana"
+  ],
+  [
+   "Privacy",
+   "Disable Activity History"
+  ],
+  [
+   "Privacy",
+   "Disable Tips & Suggestions"
+  ],
+  [
+   "Privacy",
+   "Disable Ads"
+  ],
+  [
+   "Privacy",
+   "Disable Advertising ID"
+  ],
+  [
+   "Privacy",
+   "Disable Clipboard History"
+  ],
+  [
+   "Privacy",
+   "Disable Clipboard Cloud Sync"
+  ],
+  [
+   "Privacy",
+   "Disable LockScreen Camera"
+  ],
+  [
+   "Privacy",
+   "Disable App Camera Access"
+  ],
+  [
+   "Privacy",
+   "Disable Search Highlights"
+  ],
+  [
+   "Privacy",
+   "Disable Local Search History"
+  ],
+  [
+   "Privacy",
+   "Disable Recall AI"
+  ],
+  [
+   "Privacy",
+   "Disable Lock Screen"
+  ],
+  [
+   "Privacy",
+   "Disable Feedback Notifications"
+  ],
+  [
+   "Privacy",
+   "Disable Input Personalization"
+  ],
+  [
+   "Privacy",
+   "Disable Shared Experiences"
+  ],
+  [
+   "Privacy",
+   "Disable Tailored Experiences"
+  ],
+  [
+   "Privacy",
+   "Disable App Launch Tracking"
+  ],
+  [
+   "Privacy",
+   "Disable Content Suggestions"
+  ],
+  [
+   "Bloatware",
+   "Remove Bloatware Apps"
+  ],
+  [
+   "Bloatware",
+   "Disable Web Search"
+  ],
+  [
+   "Bloatware",
+   "Disable Edge Background"
+  ],
+  [
+   "Bloatware",
+   "Remove Teams Consumer"
+  ],
+  [
+   "Performance",
+   "Disable Visual Effects"
+  ],
+  [
+   "Performance",
+   "Disable Startup Delay"
+  ],
+  [
+   "Performance",
+   "Disable Background Apps"
+  ],
+  [
+   "Performance",
+   "Disable Animations"
+  ],
+  [
+   "Performance",
+   "Processor Scheduling"
+  ],
+  [
+   "Performance",
+   "Disable GameDVR & AppCapture"
+  ],
+  [
+   "Performance",
+   "Faster Shutdown"
+  ],
+  [
+   "Performance",
+   "Game Priority + FSO"
+  ],
+  [
+   "Performance",
+   "Disable Hibernation"
+  ],
+  [
+   "Performance",
+   "Disable Widgets"
+  ],
+  [
+   "Performance",
+   "Disable Copilot"
+  ],
+  [
+   "Performance",
+   "Remove Recommended Section"
+  ],
+  [
+   "Performance",
+   "Enable Long Paths"
+  ],
+  [
+   "Performance",
+   "Disable Restart Apps"
+  ],
+  [
+   "Performance",
+   "Disable Last Access Timestamp"
+  ],
+  [
+   "Performance",
+   "Disable Fast Startup"
+  ],
+  [
+   "Performance",
+   "Disable Copilot (Policy)"
+  ],
+  [
+   "Explorer",
+   "Show Hidden Files"
+  ],
+  [
+   "Explorer",
+   "Show File Extensions"
+  ],
+  [
+   "Explorer",
+   "Disable Quick Access Recent"
+  ],
+  [
+   "Explorer",
+   "Disable Quick Access Frequent"
+  ],
+  [
+   "Explorer",
+   "Clean Context Menu"
+  ],
+  [
+   "Explorer",
+   "Classic Context Menu (Win11)"
+  ],
+  [
+   "Explorer",
+   "Launch to This PC"
+  ],
+  [
+   "Explorer",
+   "Enable Compact View"
+  ],
+  [
+   "Explorer",
+   "Disable Explorer Ads"
+  ],
+  [
+   "Services",
+   "Disable Windows Search"
+  ],
+  [
+   "Services",
+   "Disable DiagTrack"
+  ],
+  [
+   "Services",
+   "Disable DMWAppPush"
+  ],
+  [
+   "Services",
+   "Disable Remote Registry"
+  ],
+  [
+   "Services",
+   "Disable Auto Restart Updates"
+  ],
+  [
+   "Services",
+   "Disable Xbox Services"
+  ],
+  [
+   "Services",
+   "Disable WMP Network"
+  ],
+  [
+   "Services",
+   "Disable Geolocation"
+  ],
+  [
+   "Services",
+   "Disable Maps Service"
+  ],
+  [
+   "Services",
+   "Disable Biometrics"
+  ],
+  [
+   "Services",
+   "Disable Program Compatibility"
+  ],
+  [
+   "Services",
+   "Disable Mixed Reality"
+  ],
+  [
+   "Services",
+   "Disable Sync Host"
+  ],
+  [
+   "Services",
+   "Disable Remote Assistance"
+  ],
+  [
+   "Services",
+   "Disable Error Reporting"
+  ],
+  [
+   "Services",
+   "Disable Phone Service"
+  ],
+  [
+   "Services",
+   "Disable Retail Demo"
+  ],
+  [
+   "Network",
+   "Disable Firewall Notifications"
+  ],
+  [
+   "Network",
+   "Block 29 Telemetry Hosts"
+  ],
+  [
+   "Network",
+   "Disable Nagle's Algorithm"
+  ],
+  [
+   "Network",
+   "Enable RSS"
+  ],
+  [
+   "Network",
+   "Disable TCP Timestamps"
+  ],
+  [
+   "Network",
+   "Set Initial RTO"
+  ],
+  [
+   "Network",
+   "Cap Delivery Optimization"
+  ],
+  [
+   "Input & UI",
+   "Disable Mouse Acceleration"
+  ],
+  [
+   "Input & UI",
+   "Set Input Buffer Size"
+  ],
+  [
+   "Input & UI",
+   "Faster Menu Show Delay"
+  ],
+  [
+   "Input & UI",
+   "Max Keyboard Repeat Rate"
+  ],
+  [
+   "Input & UI",
+   "Disable Aero Shake"
+  ],
+  [
+   "Input & UI",
+   "Hide Taskbar Search & Task View"
+  ],
+  [
+   "Input & UI",
+   "Disable Sticky Keys Prompt"
+  ],
+  [
+   "Input & UI",
+   "Hide Taskbar Chat"
+  ],
+  [
+   "Input & UI",
+   "Disable Transparency"
+  ],
+  [
+   "Latency",
+   "Disable Network Throttling"
+  ],
+  [
+   "Latency",
+   "Max System Responsiveness"
+  ],
+  [
+   "Latency",
+   "Enable Game Mode"
+  ],
+  [
+   "Latency",
+   "Set TCP Congestion -> CTCP"
+  ],
+  [
+   "Network",
+   "Disable LLMNR"
+  ],
+  [
+   "Network",
+   "Disable WPAD"
+  ],
+  [
+   "Network",
+   "Disable LMHOSTS"
+  ],
+  [
+   "Network",
+   "Optimize NIC Latency"
+  ],
+  [
+   "Latency",
+   "MMCSS Gaming Priority"
+  ],
+  [
+   "Latency",
+   "Disable Paging Executive"
+  ],
+  [
+   "Latency",
+   "Disable GPU TDR"
+  ],
+  [
+   "Latency",
+   "Enable Platform Tick"
+  ],
+  [
+   "Latency",
+   "Disable Dynamic Tick"
+  ],
+  [
+   "Latency",
+   "Disable LargeSystemCache"
+  ],
+  [
+   "Latency",
+   "Disable VBS/HVCI"
+  ],
+  [
+   "Latency",
+   "TSC Sync Policy Enhanced"
+  ],
+  [
+   "Tasks",
+   "Disable Telemetry Tasks"
+  ],
+  [
+   "Tasks",
+   "Disable Other Tasks"
+  ],
+  [
+   "Tasks",
+   "Disable Family Safety Tasks"
+  ],
+  [
+   "Network",
+   "Release QoS Bandwidth Reserve"
+  ],
+  [
+   "Bloatware",
+   "Block Bloatware Reinstall"
+  ]
+ ],
+ "never": [
+  [
+   "Tools",
+   "System Restore Point"
+  ],
+  [
+   "Tools",
+   "Startup Manager"
+  ],
+  [
+   "Tools",
+   "DNS Switcher"
+  ],
+  [
+   "Tools",
+   "Tweak History"
+  ],
+  [
+   "Tools",
+   "Windows Features"
+  ],
+  [
+   "Privacy",
+   "Deny Microphone Access"
+  ],
+  [
+   "Privacy",
+   "Deny Location Access"
+  ],
+  [
+   "Privacy",
+   "Disable SmartScreen"
+  ],
+  [
+   "Services",
+   "Disable Print Spooler"
+  ],
+  [
+   "Services",
+   "Disable Windows Update Service"
+  ],
+  [
+   "Services",
+   "Disable UAC Prompt"
+  ],
+  [
+   "Input & UI",
+   "Taskbar Align Left (Win11)"
+  ],
+  [
+   "Input & UI",
+   "Disable Snap Assist Flyout"
+  ],
+  [
+   "Input & UI",
+   "Show Seconds in Clock"
+  ],
+  [
+   "Explorer",
+   "Disable OneDrive Autostart"
+  ],
+  [
+   "Latency",
+   "Classic F8 Boot Menu"
+  ],
+  [
+   "Performance",
+   "Disable Reserved Storage"
+  ],
+  [
+   "Network",
+   "Disable NIC Power Saving"
+  ],
+  [
+   "Explorer",
+   "Disable Thumbnails & Cache"
+  ],
+  [
+   "Latency",
+   "Disable Spectre/Meltdown Mitigations"
+  ]
+ ]
+}

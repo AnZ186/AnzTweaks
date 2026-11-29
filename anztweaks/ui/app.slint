@@ -1,0 +1,1313 @@
+import { VerticalBox, HorizontalBox, ScrollView, LineEdit, ComboBox } from "std-widgets.slint";
+
+export struct TweakRow {
+    id: string,
+    label: string,
+    desc: string,
+    risk: string,
+    status: string,
+    checked: bool,
+    recommended: bool,
+    reboot: bool,
+    open: bool,
+    paths: string,
+    risk-bg: color,
+    status-fg: color,
+    cat-tag: string,
+    impact: string,
+    method: string,
+}
+
+// =====================================================================
+// DESIGN.md: Cyber-Industrial Telemetry Design System
+// Canvas: #0B0F14 (Void Slate) · Surface: #121820 (Obsidian Surface)
+// Secondary: #0E141B · Inset: #090D12 · Border: #202A36
+// Signal: #00E5FF (Electric Cyan) · Execution: #FF5722 (Oxide Orange)
+// Status: #00E676 (Emerald) · #FFB300 (Amber)
+// =====================================================================
+
+component TactileSwitch inherits Rectangle {
+    in property <bool> checked: false;
+    callback toggle();
+
+    width: 44px;
+    height: 24px;
+    background: #0b0f14;
+    border-width: 1px;
+    border-color: root.checked ? #00e5ff : #334155;
+    border-radius: 9999px;
+    animate border-color { duration: 180ms; easing: cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+    // Photonic bloom mengikuti knob saat aktif
+    Rectangle {
+        x: root.checked ? parent.width - self.width - 1px : 1px;
+        y: 1px;
+        width: 22px;
+        height: 22px;
+        background: #00e5ff.with-alpha(22%);
+        border-radius: 9999px;
+        opacity: root.checked ? 1 : 0;
+        animate x { duration: 220ms; easing: cubic-bezier(0.34, 1.56, 0.64, 1); }
+        animate opacity { duration: 180ms; easing: ease-out; }
+    }
+
+    Rectangle {
+        x: root.checked ? parent.width - self.width - 3px : 3px;
+        y: 3px;
+        width: 18px;
+        height: 18px;
+        background: root.checked ? #00e5ff : #545963;
+        border-radius: 9999px;
+        // Motion graph: overshoot ringan → terasa "klik" mekanis, bukan linear slide
+        animate x { duration: 220ms; easing: cubic-bezier(0.34, 1.56, 0.64, 1); }
+        animate background { duration: 180ms; easing: ease-out; }
+    }
+
+    TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.toggle(); }
+    }
+}
+
+component NavItem inherits Rectangle {
+    in property <string> text;
+    in property <bool> active: false;
+    callback clicked();
+
+    height: 46px;
+    background: root.active ? #00e5ff : ta.has-hover ? #17202b : transparent;
+    border-radius: 12px;
+    animate background { duration: 180ms; easing: cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+    // Motion graph: indikator aktif "membungkuk" masuk saat pindah tab
+    Rectangle {
+        x: 6px;
+        y: (parent.height - self.height) / 2;
+        width: root.active ? 4px : 0px;
+        height: 20px;
+        background: #00363d;
+        border-radius: 9999px;
+        animate width { duration: 260ms; easing: cubic-bezier(0.34, 1.56, 0.64, 1); }
+    }
+
+    HorizontalLayout {
+        padding-left: 14px;
+        padding-right: 14px;
+        spacing: 10px;
+        alignment: center;
+
+        Text {
+            text: root.text;
+            color: root.active ? #0b0f14 : ta.has-hover ? #e0e2ea : #94a3b8;
+            font-family: "Space Mono";
+            font-size: 12px;
+            font-weight: 700;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+            animate color { duration: 120ms; }
+        }
+    }
+
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+}
+
+component HardButton inherits Rectangle {
+    in property <string> text;
+    in property <color> bg: #121820;
+    in property <color> fg: #e0e2ea;
+    in property <bool> thick: false;
+    in property <bool> enabled: true;
+    in property <bool> ghost: false;
+    callback clicked();
+
+    height: 38px;
+    background: ghost ? transparent
+              : !enabled ? #181c21
+              : ta.pressed ? bg.darker(15%)
+              : ta.has-hover ? bg.brighter(15%)
+              : bg;
+    border-width: ghost ? 0px : thick ? 2px : 1px;
+    border-color: ghost ? transparent
+                : !enabled ? #202a36
+                : ta.has-hover ? #00e5ff
+                : bg == #121820 ? #262a30
+                : bg;
+    border-radius: 8px;
+    opacity: !root.enabled ? 0.55 : ta.pressed ? 0.85 : 1;
+    animate background { duration: 160ms; easing: cubic-bezier(0.2, 0.8, 0.2, 1); }
+    animate border-color { duration: 160ms; easing: cubic-bezier(0.2, 0.8, 0.2, 1); }
+    animate opacity { duration: 90ms; easing: ease-out; }
+
+    Text {
+        text: root.text;
+        color: !root.enabled ? #545963 : root.fg;
+        font-family: "Space Mono";
+        font-size: 11px;
+        font-weight: 700;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+
+    ta := TouchArea {
+        mouse-cursor: enabled ? pointer : default;
+        clicked => { if (root.enabled) { root.clicked(); } }
+    }
+}
+
+component Chip inherits Rectangle {
+    in property <string> text;
+    in property <color> bg: #00e5ff;
+    in property <color> fg: #00e5ff;
+    in property <bool> solid: false;
+
+    height: 20px;
+    width: max(50px, chip-text.preferred-width + 14px);
+    background: solid ? bg : bg.with-alpha(12%);
+    border-width: 1px;
+    border-color: bg.with-alpha(35%);
+    border-radius: 9999px;
+    animate background { duration: 160ms; easing: ease-out; }
+
+    chip-text := Text {
+        text: root.text;
+        color: root.fg;
+        font-family: "Space Mono";
+        font-size: 9px;
+        font-weight: 700;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
+// Cyber Tweak Card matching Image 2
+component CyberTweakCard inherits Rectangle {
+    in property <TweakRow> data;
+    callback toggle(string);
+    callback reset-default(string);
+
+    background: data.checked ? #142230 : ta.has-hover ? #17202b : #121820;
+    border-width: 1px;
+    border-color: data.checked ? #00e5ff : ta.has-hover ? #3b494c : #202a36;
+    border-radius: 12px;
+    animate background { duration: 180ms; easing: cubic-bezier(0.2, 0.8, 0.2, 1); }
+    animate border-color { duration: 180ms; easing: cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+    // Efek halo halus saat hover — tanpa menggeser layout
+    Rectangle {
+        background: #00e5ff;
+        opacity: ta.has-hover ? 0.05 : 0;
+        animate opacity { duration: 200ms; easing: ease-out; }
+    }
+
+    // Sapuan garis cyan sekali tiap kali kursor masuk kartu
+    Rectangle {
+        x: ta.has-hover ? 0px : -140px;
+        y: 0px;
+        width: 140px;
+        height: 2px;
+        background: #00e5ff;
+        opacity: 0.5;
+        border-radius: 9999px;
+        animate x { duration: 480ms; easing: cubic-bezier(0.2, 0.8, 0.2, 1); }
+    }
+
+    // Marka kiri menandakan tweak yang sedang aktif
+    Rectangle {
+        x: 0px;
+        y: 10px;
+        width: data.checked ? 3px : 0px;
+        height: parent.height - 20px;
+        background: #00e5ff;
+        border-radius: 9999px;
+        animate width { duration: 200ms; easing: cubic-bezier(0.34, 1.56, 0.64, 1); }
+    }
+
+    VerticalLayout {
+        padding: 16px;
+        spacing: 12px;
+
+        // Top badges + tactile switch
+        HorizontalLayout {
+            spacing: 8px;
+            alignment: center;
+
+            Chip {
+                text: data.cat-tag;
+                bg: #00e5ff;
+                fg: #00e5ff;
+            }
+            Chip {
+                text: data.risk;
+                bg: data.risk-bg;
+                fg: data.risk-bg;
+            }
+            if data.recommended : Chip { text: "REKOMENDASI"; bg: #00e5ff; fg: #00e5ff; }
+            if data.reboot : Chip { text: "PERLU RESTART"; bg: #ffb300; fg: #ffb300; }
+
+            Rectangle { horizontal-stretch: 1; background: transparent; }
+
+            TactileSwitch {
+                checked: data.checked;
+                toggle => { root.toggle(data.id); }
+            }
+        }
+
+        // Title & Description
+        Text {
+            text: data.label;
+            color: #e0e2ea;
+            font-family: "Hanken Grotesk";
+            font-size: 15px;
+            font-weight: 700;
+        }
+        Text {
+            text: data.desc;
+            color: #94a3b8;
+            font-family: "Space Mono";
+            font-size: 11px;
+            wrap: word-wrap;
+        }
+
+        // Technical metadata box
+        Rectangle {
+            background: #090d12;
+            border-width: 1px;
+            border-color: #202a36;
+            border-radius: 8px;
+            VerticalLayout {
+                padding: 8px;
+                spacing: 4px;
+                HorizontalLayout {
+                    Text { text: "LOKASI / PERINTAH: "; color: #545963; font-family: "Space Mono"; font-size: 10px; font-weight: 700; }
+                    Text { text: data.paths == "" ? "HKLM\\SYSTEM\\CurrentControlSet\\Control..." : data.paths; color: #00e5ff; font-family: "Space Mono"; font-size: 10px; overflow: elide; horizontal-stretch: 1; }
+                }
+                HorizontalLayout {
+                    Text { text: "METODE: "; color: #545963; font-family: "Space Mono"; font-size: 10px; font-weight: 700; }
+                    Text { text: data.method; color: #00e676; font-family: "Space Mono"; font-size: 10px; font-weight: 700; }
+                }
+            }
+        }
+
+        // Footer status line
+        HorizontalLayout {
+            spacing: 8px;
+            alignment: center;
+            Text {
+                text: "STATUS: " + (data.status != "" ? data.status : "BELUM DICEK");
+                color: data.status-fg;
+                font-family: "Space Mono";
+                font-size: 10px;
+                font-weight: 700;
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+            }
+            HardButton {
+                text: "↺ Pulihkan";
+                width: 80px;
+                ghost: true;
+                clicked => { root.reset-default(data.id); }
+            }
+        }
+    }
+
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.toggle(root.data.id); }
+    }
+}
+
+export component AppWindow inherits Window {
+    title: "ANZ TWEAKS — Pengatur Kinerja Windows";
+    width: 1200px;
+    height: 800px;
+    background: #0b0f14;
+    default-font-family: "Inter";
+    default-font-size: 13px;
+
+    in property <[string]> tabs;
+    in-out property <int> tab: 0;
+    in-out property <string> heading: "Hardware & Telemetry";
+    in-out property <[TweakRow]> rows;
+    in-out property <string> status-text: "Siap";
+    in-out property <string> specs-text: "";
+    in-out property <string> latest-backup: "-";
+    in-out property <bool> busy: false;
+    in-out property <string> query: "";
+    in-out property <float> progress: 0.0;
+    property <bool> pulse: false;
+    property <float> intro: 0;
+    animate intro { duration: 380ms; easing: ease-out; }
+    init => { root.intro = 1; }
+    Timer {
+        interval: 1400ms;
+        running: true;
+        triggered => { root.pulse = !root.pulse; }
+    }
+    in property <int> on-count: 0;
+    in property <int> sel-count: 0;
+    in property <int> total-count: 0;
+    in-out property <string> host-name: "PC";
+    in-out property <string> cpu-info: "";
+    in-out property <string> gpu-info: "";
+    in-out property <string> ram-info: "";
+    in-out property <string> os-info: "";
+    in-out property <string> latency-text: "Belum diukur";
+    in-out property <[string]> backups: [];
+    in-out property <string> selected-backup: "";
+    in-out property <string> startup-text: "Tekan MUAT untuk membaca daftar startup.";
+    in-out property <string> feature-text: "Ketik nama fitur untuk mencari, mis. Hyper-V.";
+    in-out property <string> startup-target: "";
+    in-out property <string> feature-target: "";
+    in-out property <bool> sel-nagle: false;
+    in-out property <bool> sel-throttle: false;
+    in-out property <bool> sel-responsiveness: false;
+
+    in-out property <bool> gaming-enabled: false;
+    in-out property <bool> gaming-boosted: false;
+    in-out property <string> gaming-status: "NONAKTIF";
+    in-out property <string> gaming-last-info: "Menunggu status gaming...";
+    in-out property <bool> gaming-purge-ram: true;
+    in-out property <bool> gaming-timer: true;
+    in-out property <bool> gaming-suspend: false;
+
+    // Callbacks
+    callback pick(int);
+    callback toggle(string);
+    callback do-apply();
+    callback do-backup();
+    callback do-detect();
+    callback do-search(string);
+    callback do-select-recommended();
+    callback do-clear-selection();
+    callback toggle-detail(string);
+    callback do-preset(string);
+    callback do-save-selection();
+    callback do-load-selection();
+    callback do-restore-latest();
+    callback do-restore(string);
+    callback do-refresh-startup();
+    callback do-disable-startup(string);
+    callback do-feature-search(string);
+    callback do-set-feature(string, string);
+    callback do-create-restore-point();
+    callback do-clean-temp();
+    callback do-set-dns(string);
+    callback do-toggle-gaming();
+    callback do-boost-now();
+    callback do-restore-system();
+    callback do-toggle-gaming-opt(string);
+    callback do-run-latency();
+    callback reset-tweak(string);
+
+    VerticalLayout {
+        // ---------- TOPMOST STATUS BAR ----------
+        Rectangle {
+            height: 34px;
+            background: #0a0e13;
+            border-width: 1px;
+            border-color: #181c21;
+            HorizontalLayout {
+                padding-left: 16px;
+                padding-right: 16px;
+                spacing: 12px;
+                alignment: center;
+
+                Text {
+                    text: "⚙ ANZ TWEAKS";
+                    color: #e0e2ea;
+                    font-family: "Space Mono";
+                    font-size: 11px;
+                    font-weight: 700;
+                    vertical-alignment: center;
+                }
+                Text { text: "│"; color: #202a36; font-size: 11px; vertical-alignment: center; }
+                Text {
+                    text: "● MESIN AKTIF";
+                    color: root.pulse ? #00e676 : #00e676.with-alpha(45%);
+                    font-family: "Space Mono";
+                    font-size: 11px;
+                    font-weight: 700;
+                    vertical-alignment: center;
+                    animate color { duration: 700ms; easing: ease-in-out; }
+                }
+                Rectangle { horizontal-stretch: 1; background: transparent; }
+                Text {
+                    text: "WINDOWS 10 / 11 ●";
+                    color: #00e5ff;
+                    font-family: "Space Mono";
+                    font-size: 11px;
+                    font-weight: 700;
+                    vertical-alignment: center;
+                }
+            }
+
+            Rectangle {
+                y: parent.height - 1px;
+                width: parent.width;
+                height: 1px;
+                background: #00e5ff;
+                opacity: root.pulse ? 0.45 : 0.12;
+                animate opacity { duration: 900ms; easing: ease-in-out; }
+            }
+        }
+
+        HorizontalLayout {
+            // ---------- SIDEBAR ----------
+            Rectangle {
+                width: 224px;
+                background: #0e141b;
+                border-width: 1px;
+                border-color: #1c2025;
+
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 8px;
+
+                    // Host identification card
+                    Rectangle {
+                        height: 56px;
+                        background: #121820;
+                        border-width: 1px;
+                        border-color: #202a36;
+                        border-radius: 12px;
+                        VerticalLayout {
+                            padding: 8px;
+                            spacing: 2px;
+                            Text {
+                                text: "KOMPUTER INI";
+                                color: #545963;
+                                font-family: "Space Mono";
+                                font-size: 9px;
+                                font-weight: 700;
+                            }
+                            Text {
+                                text: root.host-name;
+                                color: #e0e2ea;
+                                font-family: "Space Mono";
+                                font-size: 13px;
+                                font-weight: 700;
+                            }
+                        }
+                    }
+
+                    Rectangle { height: 10px; background: transparent; }
+
+                    NavItem { text: "🖥 Perangkat Keras"; active: root.tab == 0; clicked => { root.pick(0); } }
+                    NavItem { text: "⚡ Tweak & Sistem"; active: root.tab == 1; clicked => { root.pick(1); } }
+                    NavItem { text: "🌐 Jaringan & Ping"; active: root.tab == 2; clicked => { root.pick(2); } }
+                    NavItem { text: "🔄 Backup & Pulihkan"; active: root.tab == 3; clicked => { root.pick(3); } }
+                    NavItem { text: "<> Log Aktivitas"; active: root.tab == 4; clicked => { root.pick(4); } }
+
+                    Rectangle { vertical-stretch: 1; background: transparent; }
+
+                    // Bottom telemetry system status
+                    Rectangle {
+                        height: 50px;
+                        background: #10161f;
+                        border-width: 1px;
+                        border-color: #202a36;
+                        border-radius: 8px;
+                        VerticalLayout {
+                            padding: 6px;
+                            spacing: 4px;
+                            HorizontalLayout {
+                                Text { text: "MESIN: "; color: #545963; font-family: "Space Mono"; font-size: 9px; font-weight: 700; }
+                                Text {
+                                    text: root.busy ? "SIBUK" : "SIAP";
+                                    color: root.busy ? #ffb300 : #00e676;
+                                    font-family: "Space Mono";
+                                    font-size: 9px;
+                                    font-weight: 700;
+                                    animate color { duration: 180ms; }
+                                }
+                            }
+                            HorizontalLayout {
+                                Text { text: "TWEAK: "; color: #545963; font-family: "Space Mono"; font-size: 9px; font-weight: 700; }
+                                Text { text: root.on-count + " / " + root.total-count + " AKTIF"; color: #e0e2ea; font-family: "Space Mono"; font-size: 9px; font-weight: 700; }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // ---------- MAIN CONTENT AREA ----------
+            Rectangle {
+                horizontal-stretch: 1;
+                background: #0b0f14;
+
+                VerticalLayout {
+                    // Sub Top Bar (Runtime Control & Action)
+                    Rectangle {
+                        height: 60px;
+                        background: #10161f;
+                        border-width: 1px;
+                        border-color: #1c2025;
+                        HorizontalLayout {
+                            padding-left: 18px;
+                            padding-right: 18px;
+                            spacing: 12px;
+                            alignment: center;
+
+                            VerticalLayout {
+                                width: 360px;
+                                spacing: 2px;
+                                Text {
+                                    text: root.heading;
+                                    color: #e0e2ea;
+                                    font-family: "Hanken Grotesk";
+                                    font-size: 18px;
+                                    font-weight: 700;
+                                }
+                                Text {
+                                    text: root.tab == 0 ? "Ringkasan perangkat & status tweak. Semua angka diambil dari Windows, bukan perkiraan."
+                                        : root.tab == 1 ? "Centang tweak → tekan TERAPKAN. Backup otomatis dibuat sebelum perubahan."
+                                        : root.tab == 2 ? "Uji ping dulu, lalu pilih DNS. Tweak jaringan juga ada di tab Tweak & Sistem."
+                                        : root.tab == 3 ? "Buat backup sebelum eksperimen. Pulihkan mengembalikan pengaturan, bukan menghapus file."
+                                        : "Riwayat aksi aplikasi. Pesan di sini membantu memastikan apa yang sudah dilakukan.";
+                                    color: #94a3b8;
+                                    font-family: "Space Mono";
+                                    font-size: 10px;
+                                    wrap: word-wrap;
+                                }
+                            }
+
+                            Rectangle { horizontal-stretch: 1; background: transparent; }
+
+                            // Search parameter input
+                            Rectangle {
+                                width: 260px;
+                                height: 36px;
+                                background: #090d12;
+                                border-width: 1px;
+                                border-color: #202a36;
+                                border-radius: 8px;
+                                Text {
+                                    x: 10px;
+                                    vertical-alignment: center;
+                                    text: "Cari tweak... (Ctrl+K)";
+                                    color: #545963;
+                                    font-family: "Space Mono";
+                                    font-size: 11px;
+                                    visible: root.query == "";
+                                }
+                                LineEdit {
+                                    x: 6px;
+                                    y: 4px;
+                                    width: parent.width - 12px;
+                                    height: 28px;
+                                    text <=> root.query;
+                                    edited(text) => { root.do-search(text); }
+                                }
+                            }
+
+                            HardButton {
+                                text: "DETEKSI ULANG";
+                                width: 110px;
+                                enabled: !root.busy;
+                                clicked => { root.do-detect(); }
+                            }
+
+                            HardButton {
+                                text: root.sel-count > 0 ? "⚡ TERAPKAN (" + root.sel-count + ")" : "⚡ TERAPKAN";
+                                width: 170px;
+                                bg: #ff5722;
+                                fg: #ffffff;
+                                thick: true;
+                                enabled: !root.busy;
+                                clicked => { root.do-apply(); }
+                            }
+                        }
+
+                        // Strip progres saat apply/backup — data dari backend Rust
+                        Rectangle {
+                            y: parent.height - 2px;
+                            width: parent.width * root.progress;
+                            height: 2px;
+                            background: #ff5722;
+                            border-radius: 9999px;
+                            visible: root.progress > 0;
+                            animate width { duration: 240ms; easing: cubic-bezier(0.2, 0.8, 0.2, 1); }
+                        }
+                    }
+
+                    // ==========================================
+                    // TAB 0: HARDWARE & TELEMETRY (Image 1)
+                    // ==========================================
+                    if (root.tab == 0) : Rectangle {
+                        height: root.height - 130px;
+                        background: transparent;
+                        ScrollView {
+                            width: parent.width;
+                            height: parent.height;
+                            VerticalLayout {
+                                padding: 20px;
+                                spacing: 16px;
+
+                                // Ringkasan status (angka nyata)
+                                Rectangle {
+                                    background: #121820;
+                                    border-width: 1px;
+                                    border-color: #202a36;
+                                    border-radius: 16px;
+                                    VerticalLayout {
+                                        padding: 20px;
+                                        spacing: 12px;
+
+                                        HorizontalLayout {
+                                            spacing: 18px;
+                                            alignment: center;
+
+                                            Rectangle {
+                                                width: 92px;
+                                                height: 76px;
+                                                background: #090d12;
+                                                border-width: 2px;
+                                                border-color: #00e5ff;
+                                                border-radius: 38px;
+
+                                                // Halo napas mengikuti pulse telemetri
+                                                Rectangle {
+                                                    x: -5px;
+                                                    y: -5px;
+                                                    width: 102px;
+                                                    height: 86px;
+                                                    border-width: 1px;
+                                                    border-color: #00e5ff;
+                                                    border-radius: 42px;
+                                                    opacity: root.pulse ? 0.35 : 0.08;
+                                                    animate opacity { duration: 900ms; easing: ease-in-out; }
+                                                }
+
+                                                VerticalLayout {
+                                                    alignment: center;
+                                                    Text { text: root.on-count; color: #ffffff; font-family: "Hanken Grotesk"; font-size: 24px; font-weight: 800; horizontal-alignment: center; }
+                                                    Text { text: "TWEAK AKTIF"; color: #00e5ff; font-family: "Space Mono"; font-size: 8px; font-weight: 700; horizontal-alignment: center; }
+                                                }
+                                            }
+
+                                            VerticalLayout {
+                                                width: 330px;
+                                                spacing: 4px;
+                                                alignment: center;
+                                                Text {
+                                                    text: "Status sistem";
+                                                    color: #e0e2ea;
+                                                    font-family: "Hanken Grotesk";
+                                                    font-size: 20px;
+                                                    font-weight: 700;
+                                                }
+                                                Text {
+                                                    text: root.on-count + " dari " + root.total-count + " tweak aktif. Status dihitung dari registry Windows saat aplikasi dibuka atau tombol DETEKSI ULANG ditekan.";
+                                                    color: #94a3b8;
+                                                    font-family: "Space Mono";
+                                                    font-size: 11px;
+                                                    wrap: word-wrap;
+                                                }
+                                                Text {
+                                                    text: "Gaming Mode: " + root.gaming-status + " — " + root.gaming-last-info;
+                                                    color: #00e676;
+                                                    font-family: "Space Mono";
+                                                    font-size: 10px;
+                                                    wrap: word-wrap;
+                                                }
+                                            }
+
+                                            VerticalLayout {
+                                                spacing: 8px;
+                                                alignment: center;
+                                                HorizontalLayout {
+                                                    spacing: 8px;
+                                                    Text { text: "AKTIFKAN GAMING MODE"; color: #00e5ff; font-family: "Space Mono"; font-size: 10px; font-weight: 700; vertical-alignment: center; }
+                                                    TactileSwitch { checked: root.gaming-enabled; toggle => { root.do-toggle-gaming(); } }
+                                                }
+                                                HorizontalLayout {
+                                                    spacing: 8px;
+                                                    HardButton { text: "BERSIHKAN %TEMP%"; width: 140px; clicked => { root.do-clean-temp(); } }
+                                                    HardButton { text: "BOOST TIMER"; width: 110px; bg: #ff5722; fg: #ffffff; clicked => { root.do-boost-now(); } }
+                                                    HardButton { text: "SELESAI BOOST"; width: 120px; clicked => { root.do-restore-system(); } }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                // Data perangkat asli (dari Windows)
+                                HorizontalLayout {
+                                    spacing: 12px;
+                                    height: 110px;
+
+                                    Rectangle {
+                                        horizontal-stretch: 1;
+                                        background: #121820;
+                                        border-width: 1px;
+                                        border-color: #202a36;
+                                        border-radius: 12px;
+                                        VerticalLayout {
+                                            padding: 12px;
+                                            spacing: 8px;
+                                            Text { text: "PROSESOR"; color: #545963; font-family: "Space Mono"; font-size: 9px; font-weight: 700; }
+                                            Text { text: root.cpu-info; color: #00e5ff; font-family: "Space Mono"; font-size: 11px; wrap: word-wrap; vertical-stretch: 1; }
+                                        }
+                                    }
+                                    Rectangle {
+                                        horizontal-stretch: 1;
+                                        background: #121820;
+                                        border-width: 1px;
+                                        border-color: #202a36;
+                                        border-radius: 12px;
+                                        VerticalLayout {
+                                            padding: 12px;
+                                            spacing: 8px;
+                                            Text { text: "KARTU GRAFIS"; color: #545963; font-family: "Space Mono"; font-size: 9px; font-weight: 700; }
+                                            Text { text: root.gpu-info; color: #e0e2ea; font-family: "Space Mono"; font-size: 11px; wrap: word-wrap; vertical-stretch: 1; }
+                                        }
+                                    }
+                                    Rectangle {
+                                        horizontal-stretch: 1;
+                                        background: #121820;
+                                        border-width: 1px;
+                                        border-color: #202a36;
+                                        border-radius: 12px;
+                                        VerticalLayout {
+                                            padding: 12px;
+                                            spacing: 8px;
+                                            Text { text: "MEMORI (RAM)"; color: #545963; font-family: "Space Mono"; font-size: 9px; font-weight: 700; }
+                                            Text { text: root.ram-info; color: #e0e2ea; font-family: "Hanken Grotesk"; font-size: 20px; font-weight: 800; }
+                                            Text { text: "Total fisik terpasang"; color: #545963; font-family: "Space Mono"; font-size: 9px; }
+                                        }
+                                    }
+                                    Rectangle {
+                                        horizontal-stretch: 1;
+                                        background: #121820;
+                                        border-width: 1px;
+                                        border-color: #202a36;
+                                        border-radius: 12px;
+                                        VerticalLayout {
+                                            padding: 12px;
+                                            spacing: 8px;
+                                            Text { text: "SISTEM OPERASI"; color: #545963; font-family: "Space Mono"; font-size: 9px; font-weight: 700; }
+                                            Text { text: root.os-info; color: #e0e2ea; font-family: "Space Mono"; font-size: 11px; wrap: word-wrap; vertical-stretch: 1; }
+                                        }
+                                    }
+                                }
+
+                                // Gaming Mode (nyata) + panduan
+                                HorizontalLayout {
+                                    spacing: 12px;
+                                    height: 210px;
+
+                                    Rectangle {
+                                        horizontal-stretch: 1;
+                                        background: #121820;
+                                        border-width: 1px;
+                                        border-color: #202a36;
+                                        border-radius: 12px;
+                                        VerticalLayout {
+                                            padding: 16px;
+                                            spacing: 8px;
+                                            HorizontalLayout {
+                                                Text { text: "Gaming Mode"; color: #e0e2ea; font-family: "Hanken Grotesk"; font-size: 15px; font-weight: 700; }
+                                                Rectangle { horizontal-stretch: 1; background: transparent; }
+                                                Chip {
+                                                    text: root.gaming-status;
+                                                    bg: root.gaming-status == "NONAKTIF" ? #545963
+                                                       : root.gaming-status == "MEMANTAU" ? #00e5ff : #00e676;
+                                                    fg: root.gaming-status == "NONAKTIF" ? #94a3b8
+                                                       : root.gaming-status == "MEMANTAU" ? #00e5ff : #00e676;
+                                                }
+                                            }
+                                            Text {
+                                                text: "Saat game terdeteksi, aplikasi otomatis mengatur timer Windows ke 0.5 ms dan membersihkan standby RAM. Hanya proses yang Anda izinkan yang dijeda; aplikasi lain tidak dimatikan.";
+                                                color: #94a3b8; font-family: "Space Mono"; font-size: 10px; wrap: word-wrap;
+                                            }
+                                            Rectangle {
+                                                background: #090d12;
+                                                border-radius: 8px;
+                                                VerticalLayout {
+                                                    padding: 8px;
+                                                    spacing: 8px;
+                                                    Text { text: root.gaming-last-info; color: #00e5ff; font-family: "Space Mono"; font-size: 10px; wrap: word-wrap; }
+                                                    HorizontalLayout {
+                                                        Text { text: "Bersihkan standby RAM"; color: #e0e2ea; font-family: "Space Mono"; font-size: 10px; horizontal-stretch: 1; }
+                                                        TactileSwitch { checked: root.gaming-purge-ram; toggle => { root.do-toggle-gaming-opt("purge_ram"); } }
+                                                    }
+                                                    HorizontalLayout {
+                                                        Text { text: "Timer presisi 0.5 ms"; color: #e0e2ea; font-family: "Space Mono"; font-size: 10px; horizontal-stretch: 1; }
+                                                        TactileSwitch { checked: root.gaming-timer; toggle => { root.do-toggle-gaming-opt("timer"); } }
+                                                    }
+                                                    HorizontalLayout {
+                                                        Text { text: "Jeda aplikasi latar (opsional)"; color: #e0e2ea; font-family: "Space Mono"; font-size: 10px; horizontal-stretch: 1; }
+                                                        TactileSwitch { checked: root.gaming-suspend; toggle => { root.do-toggle-gaming-opt("suspend"); } }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    Rectangle {
+                                        width: 380px;
+                                        background: #121820;
+                                        border-width: 1px;
+                                        border-color: #202a36;
+                                        border-radius: 12px;
+                                        VerticalLayout {
+                                            padding: 16px;
+                                            spacing: 8px;
+                                            Text { text: "Panduan cepat"; color: #e0e2ea; font-family: "Hanken Grotesk"; font-size: 15px; font-weight: 700; }
+                                            Text { text: "1. Tweak & Sistem — pilih perubahan, lalu TERAPKAN.\n2. Jaringan & Ping — uji ping, ganti DNS.\n3. Backup & Pulihkan — buat backup / kembalikan.\n4. Log Aktivitas — lihat hasil setiap aksi."; color: #94a3b8; font-family: "Space Mono"; font-size: 10px; wrap: word-wrap; vertical-stretch: 1; }
+                                            Text { text: "Tombol TERAPKAN membuat backup otomatis lebih dulu."; color: #00e676; font-family: "Space Mono"; font-size: 10px; wrap: word-wrap; }
+                                        }
+                                    }
+                                }
+
+                                Rectangle { height: 20px; background: transparent; }
+                            }
+                        }
+                    }
+
+                    // ==========================================
+                    // TAB 1: KERNEL & TWEAKS (Image 2)
+                    // ==========================================
+                    if (root.tab == 1) : Rectangle {
+                        height: root.height - 130px;
+                        background: transparent;
+                        ScrollView {
+                            width: parent.width;
+                            height: parent.height;
+                            VerticalLayout {
+                                padding: 20px;
+                                spacing: 12px;
+
+                                // Penjelasan tab tweak
+                                Rectangle {
+                                    height: 56px;
+                                    background: #121820;
+                                    border-width: 1px;
+                                    border-color: #202a36;
+                                    border-radius: 12px;
+                                    HorizontalLayout {
+                                        padding-left: 16px;
+                                        padding-right: 16px;
+                                        spacing: 12px;
+                                        alignment: center;
+                                        Text { text: "Cara pakai: centang tweak → tekan TERAPKAN di kanan atas. Backup otomatis dibuat dulu."; color: #00e5ff; font-family: "Space Mono"; font-size: 11px; font-weight: 700; }
+                                        Text { text: "Risiko: AMAN = bisa dikembalikan · SEDANG = mengubah layanan · AGRESIF = kernel/keamanan"; color: #e0e2ea; font-family: "Space Mono"; font-size: 10px; }
+                                        Rectangle { horizontal-stretch: 1; background: transparent; }
+                                        Chip { text: "BACKUP OTOMATIS"; bg: #00e676; fg: #00e676; }
+                                    }
+                                }
+
+                                // 2-Column Tweak Cards Grid
+                                for row in root.rows : CyberTweakCard {
+                                    data: row;
+                                    toggle(id) => { root.toggle(id); }
+                                    reset-default(id) => { root.reset-tweak(id); }
+                                }
+
+                                Rectangle { height: 20px; background: transparent; }
+                            }
+                        }
+                    }
+
+                    // ==========================================
+                    // TAB 2: NETWORK & LOW-LATENCY (Image 3)
+                    // ==========================================
+                    if (root.tab == 2) : Rectangle {
+                        height: root.height - 130px;
+                        background: transparent;
+                        ScrollView {
+                            width: parent.width;
+                            height: parent.height;
+                            VerticalLayout {
+                                padding: 20px;
+                                spacing: 16px;
+
+                                // Hasil uji ping asli
+                                Rectangle {
+                                    height: 82px;
+                                    background: #121820;
+                                    border-width: 1px;
+                                    border-color: #202a36;
+                                    border-radius: 12px;
+                                    HorizontalLayout {
+                                        padding: 12px;
+                                        spacing: 16px;
+                                        alignment: center;
+                                        VerticalLayout {
+                                            horizontal-stretch: 1;
+                                            spacing: 4px;
+                                            Text {
+                                                text: (root.latency-text != "Belum diukur" ? "● " : "○ ") + "HASIL UJI PING";
+                                                color: root.latency-text == "Belum diukur" ? #545963
+                                                     : root.pulse ? #00e676 : #00e676.with-alpha(45%);
+                                                font-family: "Space Mono";
+                                                font-size: 10px;
+                                                font-weight: 700;
+                                                animate color { duration: 700ms; easing: ease-in-out; }
+                                            }
+                                            Text { text: root.latency-text; color: #e0e2ea; font-family: "Space Mono"; font-size: 11px; wrap: word-wrap; }
+                                        }
+                                        HardButton { text: "UJI LATENSI"; width: 130px; bg: #00e5ff; fg: #0b0f14; thick: true; clicked => { root.do-run-latency(); } }
+                                    }
+                                }
+
+                                // Main Grid: DNS Fast-Switch & TCP/IP Stack
+                                HorizontalLayout {
+                                    spacing: 12px;
+
+                                    // DNS Fast-Switch Benchmarker
+                                    Rectangle {
+                                        horizontal-stretch: 1;
+                                        background: #121820;
+                                        border-width: 1px;
+                                        border-color: #202a36;
+                                        border-radius: 16px;
+                                        VerticalLayout {
+                                            padding: 20px;
+                                            spacing: 10px;
+                                            HorizontalLayout {
+                                                Text { text: "Ganti DNS"; color: #e0e2ea; font-family: "Hanken Grotesk"; font-size: 16px; font-weight: 700; }
+                                                Rectangle { horizontal-stretch: 1; background: transparent; }
+                                                HardButton { text: "↻ UJI LAGI"; width: 100px; clicked => { root.do-run-latency(); } }
+                                            }
+                                            Text { text: "Pilih penyedia DNS lalu tekan PAKAI. Perubahan diterapkan ke semua adapter aktif; tekan KEMBALI KE DHCP untuk memakai DNS dari router."; color: #94a3b8; font-family: "Space Mono"; font-size: 10px; wrap: word-wrap; }
+
+                                            // DNS Server Rows
+                                            Rectangle {
+                                                height: 48px; background: #090d12; border-radius: 8px;
+                                                HorizontalLayout {
+                                                    padding: 10px; spacing: 10px; alignment: center;
+                                                    Text { text: "Cloudflare 1.1.1.1"; color: #e0e2ea; font-family: "Space Mono"; font-size: 12px; font-weight: 700; }
+                                                    Rectangle { horizontal-stretch: 1; background: transparent; }
+                                                    HardButton { text: "PAKAI"; width: 70px; clicked => { root.do-set-dns("Cloudflare"); } }
+                                                }
+                                            }
+                                            Rectangle {
+                                                height: 48px; background: #090d12; border-radius: 8px;
+                                                HorizontalLayout {
+                                                    padding: 10px; spacing: 10px; alignment: center;
+                                                    Text { text: "Google Public DNS 8.8.8.8"; color: #e0e2ea; font-family: "Space Mono"; font-size: 12px; }
+                                                    Rectangle { horizontal-stretch: 1; background: transparent; }
+                                                    HardButton { text: "PAKAI"; width: 70px; clicked => { root.do-set-dns("Google"); } }
+                                                }
+                                            }
+                                            Rectangle {
+                                                height: 48px; background: #090d12; border-radius: 8px;
+                                                HorizontalLayout {
+                                                    padding: 10px; spacing: 10px; alignment: center;
+                                                    Text { text: "Quad9 Secured 9.9.9.9"; color: #e0e2ea; font-family: "Space Mono"; font-size: 12px; }
+                                                    Rectangle { horizontal-stretch: 1; background: transparent; }
+                                                    HardButton { text: "PAKAI"; width: 70px; clicked => { root.do-set-dns("Quad9"); } }
+                                                }
+                                            }
+
+                                            // Recommendation Box
+                                            Rectangle {
+                                                background: #102636; border-width: 1px; border-color: #00e5ff; border-radius: 12px;
+                                                HorizontalLayout {
+                                                    padding: 12px; spacing: 12px; alignment: center;
+                                                    VerticalLayout {
+                                                        Text { text: "Saran umum: Cloudflare 1.1.1.1"; color: #00e5ff; font-family: "Space Mono"; font-size: 11px; font-weight: 700; }
+                                                        Text { text: "Cepat & mendukung DNS-over-HTTPS. Pilih sesuai hasil uji ping Anda."; color: #94a3b8; font-family: "Space Mono"; font-size: 10px; }
+                                                    }
+                                                    Rectangle { horizontal-stretch: 1; background: transparent; }
+                                                    HardButton { text: "PAKAI CLOUDFLARE"; width: 170px; bg: #00e5ff; fg: #0b0f14; thick: true; clicked => { root.do-set-dns("Cloudflare"); } }
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    // TCP/IP Kernel Stack Tuning
+                                    Rectangle {
+                                        horizontal-stretch: 1;
+                                        background: #121820;
+                                        border-width: 1px;
+                                        border-color: #202a36;
+                                        border-radius: 16px;
+                                        VerticalLayout {
+                                            padding: 20px;
+                                            spacing: 10px;
+                                            HorizontalLayout {
+                                                Text { text: "Optimasi TCP/IP"; color: #e0e2ea; font-family: "Hanken Grotesk"; font-size: 16px; font-weight: 700; }
+                                                Rectangle { horizontal-stretch: 1; background: transparent; }
+                                                Chip { text: "PILIHAN TWEAK"; bg: #00e5ff; fg: #00e5ff; }
+                                            }
+                                            Text { text: "Sakelar di bawah memilih tweak. Perubahan baru aktif setelah tombol TERAPKAN ditekan."; color: #94a3b8; font-family: "Space Mono"; font-size: 10px; wrap: word-wrap; }
+
+                                            Rectangle {
+                                                height: 44px; background: #090d12; border-radius: 8px;
+                                                HorizontalLayout {
+                                                    padding: 10px; spacing: 10px; alignment: center;
+                                                    Text { text: "Matikan Nagle (kurangi delay paket kecil)"; color: #e0e2ea; font-family: "Space Mono"; font-size: 11px; horizontal-stretch: 1; }
+                                                    TactileSwitch { checked: root.sel-nagle; toggle => { root.toggle("disable_nagle"); } }
+                                                }
+                                            }
+                                            Rectangle {
+                                                height: 44px; background: #090d12; border-radius: 8px;
+                                                HorizontalLayout {
+                                                    padding: 10px; spacing: 10px; alignment: center;
+                                                    Text { text: "Matikan pembatasan bandwidth jaringan"; color: #e0e2ea; font-family: "Space Mono"; font-size: 11px; horizontal-stretch: 1; }
+                                                    TactileSwitch { checked: root.sel-throttle; toggle => { root.toggle("disable_network_throttling"); } }
+                                                }
+                                            }
+                                            Rectangle {
+                                                height: 44px; background: #090d12; border-radius: 8px;
+                                                HorizontalLayout {
+                                                    padding: 10px; spacing: 10px; alignment: center;
+                                                    Text { text: "Prioritas responsiveness sistem"; color: #e0e2ea; font-family: "Space Mono"; font-size: 11px; horizontal-stretch: 1; }
+                                                    TactileSwitch { checked: root.sel-responsiveness; toggle => { root.toggle("set_system_responsiveness"); } }
+                                                }
+                                            }
+
+                                            HardButton { text: "KEMBALI KE DHCP"; bg: #ff5722; fg: #ffffff; thick: true; clicked => { root.do-set-dns("DHCP"); } }
+                                        }
+                                    }
+                                }
+
+                                Rectangle { height: 20px; background: transparent; }
+                            }
+                        }
+                    }
+
+                    // ==========================================
+                    // TAB 3: SNAPSHOTS & REVERT (Image 4)
+                    // ==========================================
+                    if (root.tab == 3) : Rectangle {
+                        height: root.height - 130px;
+                        background: transparent;
+                        ScrollView {
+                            width: parent.width;
+                            height: parent.height;
+                            VerticalLayout {
+                                padding: 20px;
+                                spacing: 16px;
+
+                                // Pulihkan cepat
+                                Rectangle {
+                                    background: #ff5722;
+                                    border-radius: 16px;
+                                    VerticalLayout {
+                                        padding: 20px;
+                                        spacing: 8px;
+                                        HorizontalLayout {
+                                            spacing: 8px;
+                                            Text { text: "PULIHKAN KE BACKUP TERAKHIR"; color: #0b0f14; font-family: "Space Mono"; font-size: 10px; font-weight: 800; }
+                                            Chip { text: "SIAP"; bg: #0b0f14; fg: #ffffff; solid: true; }
+                                        }
+                                        Text {
+                                            text: "Kembalikan pengaturan ke kondisi backup terakhir";
+                                            color: #ffffff;
+                                            font-family: "Hanken Grotesk";
+                                            font-size: 20px;
+                                            font-weight: 800;
+                                        }
+                                        Text {
+                                            text: "Mengembalikan registry, layanan, hosts, dan BCD dari backup. File pribadi tidak dihapus. Beberapa perubahan butuh restart Windows. Backup dibuat otomatis setiap kali menekan TERAPKAN.";
+                                            color: #fff2ed;
+                                            font-family: "Space Mono";
+                                            font-size: 11px;
+                                            wrap: word-wrap;
+                                        }
+                                        HorizontalLayout {
+                                            spacing: 12px;
+                                            HardButton { text: "BUAT BACKUP SEKARANG"; width: 220px; bg: #ffffff; fg: #0b0f14; thick: true; enabled: !root.busy; clicked => { root.do-backup(); } }
+                                            HardButton { text: "PULIHKAN SEKARANG"; width: 260px; bg: #0b0f14; fg: #ffffff; thick: true; enabled: !root.busy; clicked => { root.do-restore-latest(); } }
+                                        }
+
+                                        // Pinggiran bernapas pada banner pemulihan
+                                        Rectangle {
+                                            border-width: 2px;
+                                            border-color: #ffffff;
+                                            border-radius: 16px;
+                                            opacity: root.pulse ? 0.14 : 0;
+                                            animate opacity { duration: 900ms; easing: ease-in-out; }
+                                        }
+                                    }
+                                }
+
+                                // Backup & restore point
+                                HorizontalLayout {
+                                    spacing: 12px;
+
+                                    Rectangle {
+                                        width: 380px;
+                                        background: #121820;
+                                        border-width: 1px;
+                                        border-color: #202a36;
+                                        border-radius: 16px;
+                                        VerticalLayout {
+                                            padding: 16px;
+                                            spacing: 10px;
+                                            Text { text: "Buat backup baru"; color: #e0e2ea; font-family: "Hanken Grotesk"; font-size: 16px; font-weight: 700; }
+                                            Text { text: "Backup menyimpan 69 cabang registry, 21 layanan, hosts, BCD, dan daftar aplikasi ke folder backups/ di project. Disarankan sebelum mencoba tweak AGRESIF."; color: #94a3b8; font-family: "Space Mono"; font-size: 10px; wrap: word-wrap; vertical-stretch: 1; }
+                                            HardButton {
+                                                text: root.busy ? "MEMBUAT BACKUP..." : "BUAT BACKUP";
+                                                bg: #00e5ff;
+                                                fg: #0b0f14;
+                                                thick: true;
+                                                enabled: !root.busy;
+                                                clicked => { root.do-backup(); }
+                                            }
+                                            HardButton {
+                                                text: "SYSTEM RESTORE POINT";
+                                                enabled: !root.busy;
+                                                clicked => { root.do-create-restore-point(); }
+                                            }
+                                        }
+                                    }
+
+                                    Rectangle {
+                                        horizontal-stretch: 1;
+                                        background: #121820;
+                                        border-width: 1px;
+                                        border-color: #202a36;
+                                        border-radius: 16px;
+                                        VerticalLayout {
+                                            padding: 16px;
+                                            spacing: 10px;
+                                            Text { text: "Backup tersimpan"; color: #e0e2ea; font-family: "Hanken Grotesk"; font-size: 16px; font-weight: 700; }
+                                            Rectangle {
+                                                background: #090d12;
+                                                border-radius: 8px;
+                                                VerticalLayout {
+                                                    padding: 12px;
+                                                    spacing: 8px;
+                                                    Text { text: "TERAKHIR: " + root.latest-backup; color: #00e5ff; font-family: "Space Mono"; font-size: 11px; wrap: word-wrap; }
+                                                    Text { text: "Pemulihan memakai backup terakhir. Setiap kali TERAPKAN dijalankan, backup baru dibuat otomatis terlebih dahulu."; color: #94a3b8; font-family: "Space Mono"; font-size: 10px; wrap: word-wrap; }
+                                                }
+                                            }
+                                            HardButton { text: "PULIHKAN BACKUP TERAKHIR"; bg: #ff5722; fg: #ffffff; thick: true; enabled: !root.busy; clicked => { root.do-restore-latest(); } }
+                                            ComboBox {
+                                                model: root.backups;
+                                                current-value <=> root.selected-backup;
+                                                enabled: !root.busy;
+                                            }
+                                            HardButton { text: "PULIHKAN PILIHAN"; enabled: !root.busy && root.selected-backup != ""; clicked => { root.do-restore(root.selected-backup); } }
+                                        }
+                                    }
+                                }
+
+                                Rectangle { height: 20px; background: transparent; }
+                            }
+                        }
+                    }
+
+                    // ==========================================
+                    // TAB 4: CONSOLE & IPC LOGS
+                    // ==========================================
+                    if (root.tab == 4) : Rectangle {
+                        height: root.height - 130px;
+                        background: transparent;
+                        VerticalLayout {
+                            padding: 20px;
+                            spacing: 10px;
+
+                            Text { text: "Log Aktivitas"; color: #e0e2ea; font-family: "Hanken Grotesk"; font-size: 20px; font-weight: 700; }
+                            Text { text: "Pesan terbaru dari aplikasi tampil di bawah. Jika Anda ragu apakah sebuah aksi berhasil, lihat pesan di sini setelah menekan tombol."; color: #94a3b8; font-family: "Space Mono"; font-size: 11px; wrap: word-wrap; }
+
+                            HorizontalLayout {
+                                spacing: 12px;
+                                Rectangle {
+                                    horizontal-stretch: 1;
+                                    background: #121820;
+                                    border-width: 1px;
+                                    border-color: #202a36;
+                                    border-radius: 16px;
+                                    VerticalLayout {
+                                        padding: 16px;
+                                        spacing: 8px;
+                                        Text { text: "Startup Manager"; color: #e0e2ea; font-family: "Hanken Grotesk"; font-size: 16px; font-weight: 700; }
+                                        Text { text: root.startup-text; color: #00e5ff; font-family: "Space Mono"; font-size: 10px; wrap: word-wrap; height: 80px; overflow: elide; }
+                                        LineEdit { text <=> root.startup-target; height: 28px; }
+                                        HorizontalLayout {
+                                            spacing: 8px;
+                                            HardButton { text: "MUAT"; enabled: !root.busy; clicked => { root.do-refresh-startup(); } }
+                                            HardButton { text: "NONAKTIFKAN"; bg: #ff5722; fg: #ffffff; enabled: !root.busy; clicked => { root.do-disable-startup(root.startup-target); } }
+                                        }
+                                    }
+                                }
+                                Rectangle {
+                                    horizontal-stretch: 1;
+                                    background: #121820;
+                                    border-width: 1px;
+                                    border-color: #202a36;
+                                    border-radius: 16px;
+                                    VerticalLayout {
+                                        padding: 16px;
+                                        spacing: 8px;
+                                        Text { text: "Windows Features (DISM)"; color: #e0e2ea; font-family: "Hanken Grotesk"; font-size: 16px; font-weight: 700; }
+                                        LineEdit { text <=> root.feature-target; height: 28px; edited(text) => { root.do-feature-search(text); } }
+                                        Text { text: root.feature-text; color: #94a3b8; font-family: "Space Mono"; font-size: 10px; wrap: word-wrap; height: 80px; overflow: elide; }
+                                        HorizontalLayout {
+                                            spacing: 8px;
+                                            HardButton { text: "AKTIFKAN"; enabled: !root.busy; clicked => { root.do-set-feature(root.feature-target, "enable"); } }
+                                            HardButton { text: "NONAKTIFKAN"; bg: #ff5722; fg: #ffffff; enabled: !root.busy; clicked => { root.do-set-feature(root.feature-target, "disable"); } }
+                                        }
+                                    }
+                                }
+                            }
+
+                            Rectangle {
+                                vertical-stretch: 1;
+                                background: #090d12;
+                                border-width: 1px;
+                                border-color: #202a36;
+                                border-radius: 12px;
+                                VerticalLayout {
+                                    padding: 16px;
+                                    spacing: 8px;
+                                    Text { text: "STATUS TERBARU"; color: #00e5ff; font-family: "Space Mono"; font-size: 10px; font-weight: 700; }
+                                    HorizontalLayout {
+                                        spacing: 4px;
+                                        Text { text: root.status-text; color: #ffb300; font-family: "Space Mono"; font-size: 12px; wrap: word-wrap; horizontal-stretch: 1; }
+                                        Text {
+                                            text: "▌";
+                                            color: #ffb300;
+                                            font-family: "Space Mono";
+                                            font-size: 12px;
+                                            opacity: root.pulse ? 1 : 0;
+                                            animate opacity { duration: 500ms; }
+                                        }
+                                    }
+                                    Rectangle { height: 1px; background: #202a36; }
+                                    Text { text: "Catatan: angka '0.5 ms' hanya berlaku saat Gaming Mode aktif atau tombol BOOST TIMER ditekan. Tanpa itu, Windows memakai timer standar (±15.6 ms)."; color: #94a3b8; font-family: "Space Mono"; font-size: 10px; wrap: word-wrap; }
+                                    Text { text: "Tweak AGRESIF menurunkan perlindungan kernel/keamanan. Konfirmasi muncul sebelum diterapkan."; color: #94a3b8; font-family: "Space Mono"; font-size: 10px; wrap: word-wrap; }
+                                    Rectangle { vertical-stretch: 1; background: transparent; }
+                                }
+                            }
+                        }
+                    }
+
+                    // ---------- BOTTOM STATUS STRIP ----------
+                    Rectangle {
+                        height: 28px;
+                        background: #090d12;
+                        border-width: 1px;
+                        border-color: #181c21;
+                        HorizontalLayout {
+                            padding-left: 16px;
+                            padding-right: 16px;
+                            spacing: 12px;
+                            alignment: center;
+                            Text { text: "TWEAK AKTIF: " + root.on-count + "/" + root.total-count; color: #00e676; font-family: "Space Mono"; font-size: 10px; font-weight: 700; }
+                            Text { text: "│"; color: #202a36; font-size: 10px; }
+                            Text { text: "DIPILIH: " + root.sel-count; color: #00e5ff; font-family: "Space Mono"; font-size: 10px; font-weight: 700; }
+                            Text { text: "│"; color: #202a36; font-size: 10px; }
+                            Text { text: root.status-text; color: #94a3b8; font-family: "Space Mono"; font-size: 10px; overflow: elide; horizontal-stretch: 1; }
+                            Text { text: "ANZ TWEAKS"; color: #545963; font-family: "Space Mono"; font-size: 10px; font-weight: 700; }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Fade-in saat jendela dibuka (tidak memblok klik)
+    Rectangle {
+        background: #0b0f14;
+        opacity: 1 - root.intro;
+    }
+}
