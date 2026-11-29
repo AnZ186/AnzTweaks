@@ -52,8 +52,9 @@ Tidak ada lint/typecheck suite. `parity_status.py` = 1 diff known (`disable_biom
 - `AGENTS.md` — entri ini.
 
 ### Verifikasi
-- Workflow belum bisa dijalankan lokal (butuh runner GitHub); YAML mengikuti pola CI yang sudah lolos build lokal.
-- Tag `v0.1.0` akan dipush untuk memicu release pertama.
+- Tag `v0.1.0` dipush; workflow Release run `46302940076` sukses di `windows-latest` (semua step hijau).
+- Release `v0.1.0` terbit dengan 2 asset: `anztweaks.exe` (8.48 MB) + `anzcore.exe` (0.52 MB).
+- CI workflow belum pernah jalan (belum ada push/PR setelahnya).
 
 ### Known issues
 - `gh release create` gagal kalau tag/release sudah ada; hapus release dulu sebelum re-tag.
